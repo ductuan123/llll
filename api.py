@@ -4672,7 +4672,7 @@ def create_app():
 
 def api_main():
     app = create_app()
-    host = os.environ.get("CHECK_API_HOST", "127.0.0.1")
+    host = os.environ.get("CHECK_API_HOST", "0.0.0.0")
     port = _env_int("CHECK_API_PORT", 5000, 1, 65535)
     app.run(host=host, port=port, threaded=True, use_reloader=False)
 
