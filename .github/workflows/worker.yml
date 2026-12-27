@@ -100,8 +100,12 @@ jobs:
           for f in *.js; do
             base="${f%.js}"
             upper=$(echo "$base" | tr '[:lower:]' '[:upper:]')
-            ln -sf "$f" "$upper"
-            ln -sf "$f" "${upper}.js"
+            if [ "$upper" != "$f" ] && [ ! -e "$upper" ]; then
+              ln -s "$f" "$upper"
+            fi
+            if [ "${upper}.js" != "$f" ] && [ ! -e "${upper}.js" ]; then
+              ln -s "$f" "${upper}.js"
+            fi
           done
 
       - name: Run worker
