@@ -92,7 +92,7 @@ jobs:
           WORKER_TOKEN: ${{ secrets.WORKER_TOKEN }}
           WORKER_ID: gha-${{ github.run_id }}-${{ matrix.instance }}
           WORKER_MAX_SLOTS: '1'
-          WORKER_DURATION: ${{ fromJSON(github.event.inputs.duration_minutes) * 60 }}
+          WORKER_DURATION_MINUTES: ${{ github.event.inputs.duration_minutes }}
           WORKER_WORKDIR: methods
           WORKER_POLL: '2'
           WORKER_TAGS: all
