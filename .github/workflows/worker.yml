@@ -30,6 +30,14 @@ on:
           - '120'
           - '240'
           - '330'
+      slots:
+        description: 'So slot moi worker'
+        required: true
+        default: '2'
+        type: choice
+        options:
+          - '1'
+          - '2'
       master_url:
         description: 'Master URL (de trong neu da set bien MASTER_URL)'
         required: false
@@ -85,13 +93,24 @@ jobs:
             node-fetch
           chmod +x flood2 2>/dev/null || true
 
+      - name: Create uppercase method aliases
+        if: ${{ fromJSON(github.event.inputs.instances) >= matrix.instance }}
+        working-directory: methods
+        run: |
+          for f in *.js; do
+            base="${f%.js}"
+            upper=$(echo "$base" | tr '[:lower:]' '[:upper:]')
+            ln -sf "$f" "$upper"
+            ln -sf "$f" "${upper}.js"
+          done
+
       - name: Run worker
         if: ${{ fromJSON(github.event.inputs.instances) >= matrix.instance }}
         env:
           MASTER_URL: ${{ github.event.inputs.master_url || vars.MASTER_URL }}
           WORKER_TOKEN: ${{ secrets.WORKER_TOKEN }}
           WORKER_ID: gha-${{ github.run_id }}-${{ matrix.instance }}
-          WORKER_MAX_SLOTS: '1'
+          WORKER_MAX_SLOTS: ${{ github.event.inputs.slots }}
           WORKER_DURATION_MINUTES: ${{ github.event.inputs.duration_minutes }}
           WORKER_WORKDIR: methods
           WORKER_POLL: '2'
