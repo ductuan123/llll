@@ -9,6 +9,7 @@ import signal
 import socket
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -100,7 +101,13 @@ def run_job(job, workdir, master_url, token, worker_id):
             except Exception:
                 stdout, stderr = '', ''
             elapsed = time.time() - started
-            return ('success' if rc == 0 else 'error'), rc, stdout or '', stderr or '', elapsed
+            # Giống bot local: script chạy >= 2 giây được coi là đã chạy xong,
+            # kể cả Node script kết thúc với exit code khác 0.
+            if elapsed >= 2:
+                status = 'success'
+            else:
+                status = 'success' if rc == 0 else 'error'
+            return status, rc, stdout or '', stderr or '', elapsed
 
         if time.time() - started > attack_time + 10:
             kill_process(proc)
@@ -123,6 +130,64 @@ def run_job(job, workdir, master_url, token, worker_id):
             return 'cancelled', -9, stdout or '', stderr or '', time.time() - started
 
         time.sleep(1)
+
+
+def slot_loop(slot_no, master_url, token, worker_id, register_payload, workdir, poll, deadline):
+    log(f'[slot {slot_no}] bắt đầu')
+    registered = False
+    last_heartbeat = 0.0
+
+    while time.time() < deadline:
+        now = time.time()
+
+        if not registered or now - last_heartbeat >= 10:
+            hb = http_post(master_url, '/worker/heartbeat', register_payload, token)
+            if hb.get('ok'):
+                registered = True
+            else:
+                reg = http_post(master_url, '/worker/register', register_payload, token)
+                if reg.get('ok'):
+                    registered = True
+                    log(f'[slot {slot_no}] Đã đăng ký worker')
+                else:
+                    log(f'[slot {slot_no}] Chưa kết nối được master:',
+                        reg.get('error') or hb.get('error'))
+            last_heartbeat = now
+
+        pulled = http_post(master_url, '/worker/pull', {'worker_id': worker_id}, token)
+        if not pulled.get('ok'):
+            if pulled.get('need_register'):
+                registered = False
+            time.sleep(poll)
+            continue
+
+        job = pulled.get('job')
+        if not job:
+            time.sleep(poll)
+            continue
+
+        job_id = job.get('job_id')
+        log(f'[slot {slot_no}] Nhận job:', job_id, job.get('method_name'), job.get('url'))
+        status, exit_code, stdout, stderr, elapsed = run_job(
+            job, workdir, master_url, token, worker_id
+        )
+        log(f'[slot {slot_no}] Xong job:', job_id, status, f'{elapsed:.1f}s')
+        if status != 'success' or exit_code not in (0, None):
+            tail = (stderr or stdout or '').strip().splitlines()[-6:]
+            if tail:
+                log(f'[slot {slot_no}] OUTPUT:', '\n'.join(tail))
+
+        http_post(master_url, '/worker/report', {
+            'worker_id': worker_id,
+            'job_id': job_id,
+            'status': status,
+            'exit_code': exit_code,
+            'stdout': (stdout or '')[-4000:],
+            'stderr': (stderr or '')[-4000:],
+            'elapsed': round(elapsed, 2),
+        }, token)
+
+    log(f'[slot {slot_no}] hết thời gian')
 
 
 def main():
@@ -159,63 +224,31 @@ def main():
         log('Không thấy workdir:', workdir)
         sys.exit(1)
 
+    slots = max(1, min(10, int(args.max_slots)))
     register_payload = {
         'worker_id': worker_id,
         'hostname': socket.gethostname(),
-        'max_slots': max(1, args.max_slots),
+        'max_slots': slots,
         'tags': tags,
         'version': args.version,
     }
 
-    log('Worker:', worker_id, '| master:', master_url, '| workdir:', workdir)
+    log('Worker:', worker_id, '| slots:', slots, '| master:', master_url, '| workdir:', workdir)
     deadline = time.time() + max(60.0, args.duration)
-    registered = False
-    last_heartbeat = 0.0
 
-    while time.time() < deadline:
-        now = time.time()
-
-        if not registered or now - last_heartbeat >= 10:
-            hb = http_post(master_url, '/worker/heartbeat', register_payload, token)
-            if hb.get('ok'):
-                registered = True
-            else:
-                reg = http_post(master_url, '/worker/register', register_payload, token)
-                if reg.get('ok'):
-                    registered = True
-                    log('Đã đăng ký worker')
-                else:
-                    log('Chưa kết nối được master:', reg.get('error') or hb.get('error'))
-            last_heartbeat = now
-
-        pulled = http_post(master_url, '/worker/pull', {'worker_id': worker_id}, token)
-        if not pulled.get('ok'):
-            if pulled.get('need_register'):
-                registered = False
-            time.sleep(args.poll)
-            continue
-
-        job = pulled.get('job')
-        if not job:
-            time.sleep(args.poll)
-            continue
-
-        job_id = job.get('job_id')
-        log('Nhận job:', job_id, job.get('method_name'), job.get('url'))
-        status, exit_code, stdout, stderr, elapsed = run_job(
-            job, workdir, master_url, token, worker_id
+    threads = []
+    for slot_no in range(1, slots + 1):
+        t = threading.Thread(
+            target=slot_loop,
+            args=(slot_no, master_url, token, worker_id, register_payload, workdir, args.poll, deadline),
+            name=f'worker-slot-{slot_no}',
+            daemon=False,
         )
-        log('Xong job:', job_id, status, f'{elapsed:.1f}s')
+        t.start()
+        threads.append(t)
 
-        http_post(master_url, '/worker/report', {
-            'worker_id': worker_id,
-            'job_id': job_id,
-            'status': status,
-            'exit_code': exit_code,
-            'stdout': (stdout or '')[-4000:],
-            'stderr': (stderr or '')[-4000:],
-            'elapsed': round(elapsed, 2),
-        }, token)
+    for t in threads:
+        t.join()
 
     log('Hết thời gian worker, thoát.')
 
