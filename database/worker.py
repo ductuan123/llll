@@ -131,7 +131,15 @@ def main():
     parser.add_argument('--token', default=os.getenv('WORKER_TOKEN', ''))
     parser.add_argument('--worker-id', default=os.getenv('WORKER_ID', ''))
     parser.add_argument('--max-slots', type=int, default=int(os.getenv('WORKER_MAX_SLOTS', '1')))
-    parser.add_argument('--duration', type=float, default=float(os.getenv('WORKER_DURATION', '19800')))
+    duration_minutes = os.getenv('WORKER_DURATION_MINUTES', '').strip()
+    if duration_minutes:
+        try:
+            default_duration = float(duration_minutes) * 60
+        except ValueError:
+            default_duration = float(os.getenv('WORKER_DURATION', '19800'))
+    else:
+        default_duration = float(os.getenv('WORKER_DURATION', '19800'))
+    parser.add_argument('--duration', type=float, default=default_duration)
     parser.add_argument('--workdir', default=os.getenv('WORKER_WORKDIR', 'methods'))
     parser.add_argument('--poll', type=float, default=float(os.getenv('WORKER_POLL', '2')))
     parser.add_argument('--tags', default=os.getenv('WORKER_TAGS', 'all'))
